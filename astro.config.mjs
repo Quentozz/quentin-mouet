@@ -4,7 +4,8 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://Quentozz.github.io',
+  // Production URL (canonical, hreflang, sitemap, robots.txt). Override with SITE_URL for previews/staging.
+  site: process.env.SITE_URL || 'https://quentin-mouet.dev',
   integrations: [
     sitemap({
       i18n: { defaultLocale: 'fr', locales: { fr: 'fr-FR', en: 'en-US' } },
