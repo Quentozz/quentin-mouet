@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import CaseDetail from '../../../components/CaseDetail.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('cases');
+  return entries
+    .filter((e) => e.id.startsWith('fr/'))
+    .map((entry) => ({ params: { slug: entry.id.split('/')[1] }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+---
+
+<CaseDetail lang="fr" entry={entry} />

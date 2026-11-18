@@ -1,0 +1,141 @@
+---
+import { getCollection } from 'astro:content';
+import { SITE, CASES_PATH, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = SITE[lang];
+const entries = (await getCollection('cases'))
+  .filter((e) => e.id.startsWith(`${lang}/`))
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<section id="cas" class="container cases">
+  <div class="head">
+    <div class="eyebrow">{t.cases.eyebrow}</div>
+    <h2 class="h2">{t.cases.title}</h2>
+  </div>
+  <div class="grid">
+    {
+      entries.map((e) => {
+        const d = e.data;
+        const href = `/${lang}/${CASES_PATH[lang]}/${e.id.split('/')[1]}/`;
+        return (
+          <a data-reveal class="card item" href={href}>
+            <div class="shot" role="img" aria-label={d.shot}>{d.shot}</div>
+            <span class="eyebrow">{d.kind}</span>
+            <h3>{d.title}</h3>
+            <dl>
+              <div><dt>{t.cases.problem}</dt><dd>{d.problem}</dd></div>
+              <div><dt>{t.cases.decision}</dt><dd>{d.decision}</dd></div>
+              <div><dt>{t.cases.result}</dt><dd>{d.result}</dd></div>
+            </dl>
+            <div class="chips">{d.stack.map((s) => <span class="tag">{s}</span>)}</div>
+            <span class="read">{t.cases.read}</span>
+          </a>
+        );
+      })
+    }
+  </div>
+</section>
+
+<style>
+  .cases {
+    padding-bottom: var(--section);
+  }
+
+  .head {
+    margin-bottom: 40px;
+  }
+
+  .head .eyebrow {
+    margin-bottom: 12px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 20px;
+  }
+
+  .item {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    color: var(--fg);
+    transition:
+      border-color 0.2s,
+      transform 0.2s;
+  }
+
+  .item:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    color: var(--fg);
+  }
+
+  .shot {
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent-soft), var(--line));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--subtle);
+  }
+
+  h3 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 24px;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  dl {
+    margin: 0;
+    display: grid;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  dt {
+    display: inline;
+    font-weight: 500;
+    color: var(--fg);
+  }
+
+  dt::after {
+    content: ' — ';
+  }
+
+  dd {
+    display: inline;
+    margin: 0;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .read {
+    margin-top: auto;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+  }
+</style>

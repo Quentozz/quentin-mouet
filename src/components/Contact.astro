@@ -1,0 +1,215 @@
+---
+import { SITE, SOCIAL, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = SITE[lang];
+const formId = import.meta.env.PUBLIC_FORMSPREE_FORM_ID;
+
+const strings = {
+  fr: { sending: 'Envoi…', sent: 'Message envoyé, merci !', error: "Une erreur est survenue, réessayez ou écrivez-moi directement." },
+  en: { sending: 'Sending…', sent: 'Message sent, thank you!', error: 'Something went wrong, please retry or email me directly.' },
+};
+const s = strings[lang];
+---
+
+<section id="contact" class="container contact">
+  <div class="card box">
+    <div>
+      <h2 class="h2">{t.contact.title}</h2>
+      <p class="body">{t.contact.body}</p>
+      <a href={`mailto:${SOCIAL.email}`} class="email">{SOCIAL.email}</a>
+      <div class="socials">
+        <a href={SOCIAL.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a href={SOCIAL.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+      </div>
+    </div>
+
+    <form class="contact-form" action={`https://formspree.io/f/${formId}`} method="POST">
+      <label>
+        <span>{t.contact.name}</span>
+        <input name="name" autocomplete="name" required />
+      </label>
+      <label>
+        <span>Email</span>
+        <input name="email" type="email" autocomplete="email" required />
+      </label>
+      <label>
+        <span>{t.contact.message}</span>
+        <textarea name="message" rows="4" required></textarea>
+      </label>
+      <button type="submit">{t.contact.send} →</button>
+      <p class="status" role="status" aria-live="polite" hidden></p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .contact {
+    padding-bottom: 64px;
+  }
+
+  .box {
+    padding: 56px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 48px;
+    align-items: start;
+    background: var(--cta-bg);
+    border-color: var(--cta-edge);
+    color: #fff;
+  }
+
+  .h2 {
+    color: #fff;
+    max-width: 14ch;
+  }
+
+  .body {
+    margin: 18px 0 28px;
+    color: #dcefe0;
+    line-height: 1.6;
+    max-width: 44ch;
+  }
+
+  .email {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: 12px;
+    background: var(--cta-btn-bg);
+    color: var(--cta-btn-ink);
+    font-weight: 500;
+    font-size: 17px;
+  }
+
+  .email:hover {
+    background: #dcefe0;
+    color: var(--cta-btn-ink);
+  }
+
+  .socials {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+    font-size: 14px;
+  }
+
+  .socials a {
+    color: #fff;
+    text-decoration: underline;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #dcefe0;
+  }
+
+  input,
+  textarea {
+    font: 16px var(--body);
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: #fff;
+    color: #10201a;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+
+  button {
+    min-height: 48px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--dark);
+    color: #fff;
+    font: 500 15px var(--body);
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #000;
+  }
+
+  button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  .status {
+    margin: 0;
+    font-size: 14px;
+    color: #fff;
+  }
+
+  .status[data-state='error'] {
+    font-weight: 500;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 640px) {
+    .box {
+      padding: 32px 22px;
+    }
+  }
+</style>
+
+<script define:vars={{ sending: s.sending, sent: s.sent, error: s.error }}>
+  document.querySelectorAll('.contact-form').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const button = form.querySelector('button');
+      const status = form.querySelector('.status');
+      button.disabled = true;
+      status.hidden = false;
+      status.removeAttribute('data-state');
+      status.textContent = sending;
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (res.ok) {
+          status.textContent = sent;
+          status.setAttribute('data-state', 'success');
+          form.reset();
+        } else {
+          throw new Error('request failed');
+        }
+      } catch {
+        status.textContent = error;
+        status.setAttribute('data-state', 'error');
+      } finally {
+        button.disabled = false;
+      }
+    });
+  });
+</script>

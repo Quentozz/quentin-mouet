@@ -1,0 +1,39 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Hero from '../../components/Hero.astro';
+import Cases from '../../components/Cases.astro';
+import Method from '../../components/Method.astro';
+import Faq from '../../components/Faq.astro';
+import Resume from '../../components/Resume.astro';
+import Contact from '../../components/Contact.astro';
+import Footer from '../../components/Footer.astro';
+import { SITE, type Lang } from '../../data/site';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'fr' } }, { params: { lang: 'en' } }];
+}
+
+const lang = Astro.params.lang as Lang;
+const other: Lang = lang === 'fr' ? 'en' : 'fr';
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: SITE[lang].faq.items
+    .filter((i) => !i.a.startsWith('['))
+    .map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
+};
+---
+
+<Layout lang={lang} path={`/${lang}/`} altPath={`/${other}/`} jsonLd={[faqLd]}>
+  <Nav lang={lang} altHref={`/${other}/`} />
+  <main>
+    <Hero lang={lang} />
+    <Cases lang={lang} />
+    <Method lang={lang} />
+    <Faq lang={lang} />
+    <Resume lang={lang} />
+    <Contact lang={lang} />
+  </main>
+  <Footer lang={lang} />
+</Layout>

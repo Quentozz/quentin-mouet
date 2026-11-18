@@ -1,0 +1,208 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter-tight/500.css';
+@import '@fontsource/inter-tight/600.css';
+@import '@fontsource/inter-tight/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+
+:root {
+  --bg: #f5f7f3;
+  --surface: #ffffff;
+  --fg: #10201a;
+  --muted: #4a5a50;
+  --subtle: #5a6a5f;
+  --line: #e1e7e0;
+  --line-strong: #cdd6cc;
+  --accent: #2d7044;
+  --accent-ink: #ffffff;
+  --accent-soft: #e8f1ea;
+  --accent-soft-ink: #24583a;
+  --dark: #10201a;
+  --ok: #16a34a;
+  --shadow: rgb(16 32 26 / 4%);
+  --nav-bg: rgb(255 255 255 / 90%);
+  --method-bg: #10201a;
+  --method-edge: #10201a;
+  --cta-bg: #2d7044;
+  --cta-edge: #2d7044;
+  --cta-btn-bg: #ffffff;
+  --cta-btn-ink: #1f4a30;
+  color-scheme: light;
+
+  --display: 'Inter Tight', system-ui, sans-serif;
+  --body: 'Inter', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --radius: 16px;
+  --section: 112px;
+}
+
+/* Dark theme: opt-in via the toggle (light is the default, regardless of the OS setting). */
+:root[data-theme='dark'] {
+  --bg: #0c1410;
+  --surface: #131d17;
+  --fg: #e6eee8;
+  --muted: #a3b3a8;
+  --subtle: #8a9b8f;
+  --line: #24332a;
+  --line-strong: #33463a;
+  --accent: #6cc58a;
+  --accent-ink: #0c1410;
+  --accent-soft: #1a2b20;
+  --accent-soft-ink: #8fd6a5;
+  --dark: #0c1410;
+  --ok: #4ade80;
+  --shadow: rgb(0 0 0 / 30%);
+  --nav-bg: rgb(19 29 23 / 85%);
+  --method-bg: #111b15;
+  --method-edge: #24332a;
+  --cta-bg: #1e4d30;
+  --cta-edge: #2a6a42;
+  --cta-btn-bg: #e6eee8;
+  --cta-btn-ink: #1f4a30;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  margin: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--fg);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px var(--shadow);
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.h2 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(30px, 3.4vw, 46px);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-soft-ink);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--fg);
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.btn:hover {
+  border-color: var(--fg);
+  color: var(--fg);
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn.primary:hover {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--accent-ink);
+}
+
+[data-reveal]:not([data-shown]) {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+[data-reveal][data-shown='1'] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.8s ease,
+    transform 0.85s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --section: 72px;
+  }
+
+  .container {
+    padding: 0 20px;
+  }
+}

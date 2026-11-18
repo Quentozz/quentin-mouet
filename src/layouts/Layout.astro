@@ -1,0 +1,94 @@
+---
+import '../styles/global.css';
+import { SITE, SOCIAL, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  path: string;
+  altPath: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>[];
+}
+
+const { lang, path, altPath, ogType = 'website', jsonLd = [] } = Astro.props;
+const t = SITE[lang];
+const title = Astro.props.title ?? t.meta.title;
+const description = Astro.props.description ?? t.meta.description;
+const other: Lang = lang === 'fr' ? 'en' : 'fr';
+const canonicalURL = new URL(path, Astro.site);
+const alternateURL = new URL(altPath, Astro.site);
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': new URL('/#person', Astro.site).toString(),
+  name: 'Quentin Mouet',
+  jobTitle: lang === 'fr' ? 'Ingénieur produit full-stack' : 'Full-stack product engineer',
+  url: new URL('/', Astro.site).toString(),
+  email: `mailto:${SOCIAL.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Chambéry', addressCountry: 'FR' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'SUPINFO International University' },
+  knowsAbout: ['React', 'TypeScript', 'Node.js', 'GraphQL', 'React Native', 'Product engineering', 'CI/CD'],
+  sameAs: [SOCIAL.github, SOCIAL.linkedin],
+};
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Quentin Mouet',
+  url: new URL('/', Astro.site).toString(),
+  inLanguage: lang,
+  author: { '@id': person['@id'] },
+};
+const graphs = [person, website, ...jsonLd];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f7f3" />
+    <script is:inline>
+      // Apply the saved theme before first paint to avoid a flash. Default is light.
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0c1410');
+        }
+      } catch (e) {}
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Quentin Mouet" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" hreflang={lang} href={canonicalURL} />
+    <link rel="alternate" hreflang={other} href={alternateURL} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/fr/', Astro.site)} />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Quentin Mouet" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'} />
+    <meta property="og:locale:alternate" content={other === 'fr' ? 'fr_FR' : 'en_US'} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    {graphs.map((g) => <script type="application/ld+json" set:html={JSON.stringify(g)} />)}
+
+    <script src="../scripts/reveal.ts"></script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

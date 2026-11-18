@@ -1,0 +1,28 @@
+---
+import { SITE, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = SITE[lang];
+---
+
+<footer class="container footer">
+  <span>© 2026 Quentin Mouet</span>
+  <span>{t.footer}</span>
+</footer>
+
+<style>
+  .footer {
+    padding-bottom: 40px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--subtle);
+  }
+</style>

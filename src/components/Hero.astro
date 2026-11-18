@@ -1,0 +1,168 @@
+---
+import { SITE, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = SITE[lang];
+const h = t.hero;
+---
+
+<header id="top" class="hero container">
+  <div class="text">
+    <span data-reveal class="tag status"><span class="dot"></span>{h.status}</span>
+    <h1 data-reveal>{h.line1}<br /><span class="accent">{h.line2}</span></h1>
+    <p data-reveal class="lead">{h.statement}</p>
+    <div data-reveal class="actions">
+      <a class="btn primary" href="#contact">{h.cta}</a>
+      <a class="btn" href="#cas">{h.ctaCases}</a>
+      <a class="btn" href="/assets/CV-Quentin-Mouet.pdf" download>{h.cv}</a>
+    </div>
+  </div>
+  <div data-reveal class="card profile" aria-label="Profil">
+    <div class="chrome"><span class="eyebrow">profil.json</span><span class="lights"><i></i><i></i><i></i></span></div>
+    <div class="tiles">
+      <div class="tile"><div class="k">{h.card.exp}</div><div class="v">{h.card.expValue}</div></div>
+      <div class="tile"><div class="k">{h.card.teams}</div><div class="v">{h.card.teamsValue}</div></div>
+      <div class="tile wide">
+        <div class="k">{h.card.stack}</div>
+        <div class="chips">{h.stack.map((s) => <span class="tag">{s}</span>)}</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .hero {
+    padding-top: 88px;
+    padding-bottom: var(--section);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+    gap: 56px;
+    align-items: center;
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--ok);
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(40px, 5.6vw, 80px);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin: 0 0 28px;
+    text-wrap: balance;
+  }
+
+  .accent {
+    color: var(--accent);
+  }
+
+  .lead {
+    font-size: clamp(18px, 1.6vw, 20px);
+    line-height: 1.55;
+    color: var(--muted);
+    max-width: 50ch;
+    margin: 0 0 36px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .profile {
+    padding: 24px;
+    display: grid;
+    gap: 16px;
+  }
+
+  .chrome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .lights {
+    display: flex;
+    gap: 6px;
+  }
+
+  .lights i {
+    width: 10px;
+    height: 10px;
+    border-radius: 99px;
+  }
+
+  .lights i:nth-child(1) {
+    background: #ff5f57;
+  }
+
+  .lights i:nth-child(2) {
+    background: #febc2e;
+  }
+
+  .lights i:nth-child(3) {
+    background: #28c840;
+  }
+
+  .tiles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .tile {
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 18px;
+  }
+
+  .tile.wide {
+    grid-column: span 2;
+  }
+
+  .k {
+    font-family: var(--mono);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--subtle);
+    margin-bottom: 8px;
+  }
+
+  .v {
+    font-family: var(--display);
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 640px) {
+    .hero {
+      padding-top: 48px;
+    }
+  }
+</style>

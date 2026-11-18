@@ -1,0 +1,96 @@
+---
+import { SITE, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = SITE[lang].faq;
+---
+
+<section id="faq" class="container faq">
+  <div>
+    <div class="eyebrow">{t.eyebrow}</div>
+    <h2 class="h2">{t.title}</h2>
+    <p class="intro">{t.intro}</p>
+  </div>
+  <div>
+    {
+      t.items.map((it, i) => (
+        <details open={i === 0}>
+          <summary>{it.q}</summary>
+          <p>{it.a}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .faq {
+    padding-top: var(--section);
+    padding-bottom: var(--section);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 56px;
+    align-items: start;
+  }
+
+  .eyebrow {
+    margin-bottom: 12px;
+  }
+
+  .h2 {
+    max-width: 12ch;
+  }
+
+  .intro {
+    color: var(--muted);
+    margin: 20px 0 0;
+    max-width: 34ch;
+    line-height: 1.65;
+  }
+
+  details {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 6px 24px;
+    margin-bottom: 12px;
+  }
+
+  summary {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 18px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: center;
+    min-height: 56px;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: '+';
+    font-size: 22px;
+    color: var(--accent);
+  }
+
+  details[open] summary::after {
+    content: '–';
+  }
+
+  details p {
+    margin: 0 0 20px;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 64ch;
+  }
+</style>
