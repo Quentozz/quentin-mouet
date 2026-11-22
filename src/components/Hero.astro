@@ -17,18 +17,23 @@ const h = t.hero;
     <p data-reveal class="lead">{h.statement}</p>
     <div data-reveal class="actions">
       <a class="btn primary" href="#contact">{h.cta}</a>
-      <a class="btn" href="#cas">{h.ctaCases}</a>
-      <a class="btn" href="/assets/CV-Quentin-Mouet.pdf" download>{h.cv}</a>
+      <a class="btn" href="/assets/CV-Quentin-Mouet.pdf" download>{h.ctaCv}</a>
     </div>
   </div>
   <div data-reveal class="card profile" aria-label="Profil">
     <div class="chrome"><span class="eyebrow">profil.json</span><span class="lights"><i></i><i></i><i></i></span></div>
     <div class="tiles">
       <div class="tile"><div class="k">{h.card.exp}</div><div class="v">{h.card.expValue}</div></div>
-      <div class="tile"><div class="k">{h.card.teams}</div><div class="v">{h.card.teamsValue}</div></div>
-      <div class="tile wide">
-        <div class="k">{h.card.stack}</div>
-        <div class="chips">{h.stack.map((s) => <span class="tag">{s}</span>)}</div>
+      <div class="tile"><div class="k">{h.card.loc}</div><div class="v">{h.card.locValue}</div><div class="sub">{h.card.locSub}</div></div>
+      <div class="tile wide groups">
+        {
+          h.stackGroups.map((g) => (
+            <div class="group">
+              <div class="k">{g.label}</div>
+              <div class="chips">{g.items.map((s) => <span class="tag">{s}</span>)}</div>
+            </div>
+          ))
+        }
       </div>
     </div>
   </div>
@@ -152,6 +157,21 @@ const h = t.hero;
     font-size: 34px;
     font-weight: 700;
     letter-spacing: -0.03em;
+  }
+
+  .sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .groups {
+    display: grid;
+    gap: 14px;
+  }
+
+  .group .k {
+    margin-bottom: 6px;
   }
 
   .chips {

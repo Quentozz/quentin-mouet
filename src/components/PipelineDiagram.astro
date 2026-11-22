@@ -1,0 +1,183 @@
+---
+import type { Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  label: string;
+}
+
+const { lang, label } = Astro.props;
+
+const T = {
+  fr: {
+    before: 'Avant',
+    after: 'Après',
+    beforeNote: '1 job séquentiel · ~20 min',
+    afterNote: 'étapes parallèles · ÷2',
+    seq: ['Images Docker', 'Build dashboard', 'Push · pull des images', 'S3 · migrations · démarrage', 'CloudFront · Sentry'],
+    prep: 'Préparation',
+    prepSub: 'packages partagés, construits une seule fois',
+    par: ['Images Docker', 'Dashboard', 'Add-in Outlook'],
+    parLabel: 'en parallèle',
+    deploy: 'Déploiement',
+    deploySub: 'push · pull, S3, migrations, démarrage, CloudFront, Sentry',
+  },
+  en: {
+    before: 'Before',
+    after: 'After',
+    beforeNote: '1 sequential job · ~20 min',
+    afterNote: 'parallel stages · ÷2',
+    seq: ['Docker images', 'Dashboard build', 'Push · pull images', 'S3 · migrations · start', 'CloudFront · Sentry'],
+    prep: 'Preparation',
+    prepSub: 'shared packages, built only once',
+    par: ['Docker images', 'Dashboard', 'Outlook add-in'],
+    parLabel: 'in parallel',
+    deploy: 'Deployment',
+    deploySub: 'push · pull, S3, migrations, start, CloudFront, Sentry',
+  },
+}[lang];
+---
+
+<figure class="diagram" role="img" aria-label={label}>
+  <div class="lane">
+    <div class="head"><span class="tag">{T.before}</span><span class="note">{T.beforeNote}</span></div>
+    <div class="flow">
+      {
+        T.seq.map((s, i) => (
+          <>
+            {i > 0 && <span class="arrow" aria-hidden="true" />}
+            <div class="step">{s}</div>
+          </>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="lane">
+    <div class="head"><span class="tag accent">{T.after}</span><span class="note">{T.afterNote}</span></div>
+    <div class="flow">
+      <div class="step strong"><b>{T.prep}</b><span>{T.prepSub}</span></div>
+      <span class="arrow" aria-hidden="true"></span>
+      <div class="group">
+        <span class="glabel">{T.parLabel}</span>
+        {T.par.map((s) => <div class="step">{s}</div>)}
+      </div>
+      <span class="arrow" aria-hidden="true"></span>
+      <div class="step strong"><b>{T.deploy}</b><span>{T.deploySub}</span></div>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .diagram {
+    margin: 0;
+    padding: 28px;
+    display: grid;
+    gap: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .note {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--subtle);
+  }
+
+  .tag.accent {
+    background: var(--accent-soft);
+    color: var(--accent-soft-ink);
+  }
+
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .step {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.35;
+    color: var(--muted);
+    background: var(--bg);
+    text-align: center;
+  }
+
+  .step.strong {
+    display: grid;
+    gap: 4px;
+    text-align: left;
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+
+  .step.strong b {
+    font-family: var(--display);
+    font-size: 15px;
+    color: var(--accent-soft-ink);
+  }
+
+  .step.strong span {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .group {
+    flex: 1 1 0;
+    min-width: 0;
+    display: grid;
+    gap: 8px;
+    padding: 10px;
+    border: 1px dashed var(--accent);
+    border-radius: 14px;
+  }
+
+  .glabel {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+  }
+
+  .arrow {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-top: 2px solid var(--subtle);
+    border-right: 2px solid var(--subtle);
+    transform: rotate(45deg);
+    margin: 0 4px 0 -4px;
+  }
+
+  @media (max-width: 760px) {
+    .diagram {
+      padding: 18px;
+    }
+
+    .flow {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .arrow {
+      align-self: center;
+      transform: rotate(135deg);
+      margin: -2px 0 2px;
+    }
+  }
+</style>

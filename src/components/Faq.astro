@@ -7,21 +7,50 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = SITE[lang].faq;
+
+// Group consecutive questions by theme, then split the groups into two columns of the closest possible size.
+const groups: { title: string; items: (typeof t.items)[number][] }[] = [];
+t.items.forEach((it) => {
+  const last = groups[groups.length - 1];
+  if (last && last.title === it.group) last.items.push(it);
+  else groups.push({ title: it.group, items: [it] });
+});
+let split = 1;
+let best = Infinity;
+for (let k = 1; k < groups.length; k++) {
+  const left = groups.slice(0, k).reduce((n, g) => n + g.items.length, 0);
+  const diff = Math.abs(t.items.length - 2 * left);
+  if (diff < best) {
+    best = diff;
+    split = k;
+  }
+}
+const columns = [groups.slice(0, split), groups.slice(split)];
 ---
 
 <section id="faq" class="container faq">
-  <div>
+  <div class="head">
     <div class="eyebrow">{t.eyebrow}</div>
     <h2 class="h2">{t.title}</h2>
     <p class="intro">{t.intro}</p>
   </div>
-  <div>
+  <div class="cols">
     {
-      t.items.map((it, i) => (
-        <details open={i === 0}>
-          <summary>{it.q}</summary>
-          <p>{it.a}</p>
-        </details>
+      columns.map((col) => (
+        <div class="col">
+          {col.map((g) => (
+            <div class="group">
+              <h3 class="group-title">{g.title}</h3>
+              {g.items.map((it) => (
+                <details>
+                  <summary>{it.q}</summary>
+                  <p>{it.a}</p>
+                  {it.link && <a class="more" href={it.link.href}>{it.link.label}</a>}
+                </details>
+              ))}
+            </div>
+          ))}
+        </div>
       ))
     }
   </div>
@@ -31,10 +60,32 @@ const t = SITE[lang].faq;
   .faq {
     padding-top: var(--section);
     padding-bottom: var(--section);
+  }
+
+  .head {
+    margin-bottom: 40px;
+  }
+
+  .cols {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-    gap: 56px;
+    grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+    gap: 40px;
     align-items: start;
+  }
+
+  .col {
+    display: grid;
+    gap: 32px;
+  }
+
+  .group-title {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--subtle);
+    margin: 0 0 14px;
   }
 
   .eyebrow {
@@ -92,5 +143,14 @@ const t = SITE[lang].faq;
     line-height: 1.7;
     color: var(--muted);
     max-width: 64ch;
+    white-space: pre-line;
+  }
+
+  .more {
+    display: inline-block;
+    margin: 0 0 20px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
   }
 </style>

@@ -21,10 +21,76 @@ const t = SITE[lang].resume;
     {
       t.items.map((x) => (
         <li data-reveal class="card">
-          <span class="period">{x.period}</span>
+          <div class="side">
+            <div class="row">
+              <span class="key">{t.labels.period}</span>
+              <span class="val">{x.period}</span>
+            </div>
+            <div class="row">
+              <span class="key">{t.labels.location}</span>
+              <span class="val">{x.location}</span>
+            </div>
+            <div class="row">
+              <span class="key">{t.labels.contract}</span>
+              <span class="val">{x.contract}</span>
+            </div>
+            <div class="row">
+              <span class="key">{t.labels.mode}</span>
+              <span class="val">{x.workMode}</span>
+            </div>
+          </div>
           <div>
-            <div class="title">{x.company} <span class="role">— {x.role}</span></div>
-            <div class="ctx">{x.context}</div>
+            <div class="title">
+              {x.company}
+              <span class="dash">—</span>
+              <span class="role">{x.role}</span>
+            </div>
+            <div class="ctx">
+              <span class="kind">{x.type}</span>
+              <span class="project">{x.project}</span>
+            </div>
+            <div class="tasks">{x.tasks.map((task) => <p>{task}</p>)}</div>
+            <div class="stack">
+              {x.stack.map((s) => <span class="tag">{s}</span>)}
+              {x.methods?.map((m) => <span class="tag method">{m}</span>)}
+            </div>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+  <h3 class="edu-title">{t.education.title}</h3>
+  <ul class="list">
+    {
+      t.education.items.map((e) => (
+        <li data-reveal class="card">
+          <div class="side">
+            <div class="row">
+              <span class="key">{t.labels.period}</span>
+              <span class="val">{e.period}</span>
+            </div>
+            <div class="row">
+              <span class="key">{t.labels.location}</span>
+              <span class="val">{e.location}</span>
+            </div>
+          </div>
+          <div>
+            <div class="title">
+              {e.school}
+            </div>
+            <div class="ctx">
+              <span class="kind">{e.program}</span>
+              <span class="project">{e.diploma}</span>
+              <a class="rncp" href={e.rncp} target="_blank" rel="noopener noreferrer">{t.education.rncpLabel}</a>
+            </div>
+            {
+              e.activities.map((a) => (
+                <div class="activity">
+                  <div class="activity-title">{a.title}</div>
+                  <div class="tasks">{a.tasks.map((task) => <p>{task}</p>)}</div>
+                </div>
+              ))
+            }
           </div>
         </li>
       ))
@@ -50,6 +116,34 @@ const t = SITE[lang].resume;
     margin-bottom: 12px;
   }
 
+  .edu-title {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 28px;
+    letter-spacing: -0.02em;
+    margin: 56px 0 24px;
+  }
+
+  .rncp {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+  }
+
+  .activity {
+    margin-top: 24px;
+  }
+
+  .activity-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--fg);
+  }
+
+  .activity .tasks {
+    margin-top: 10px;
+  }
+
   .list {
     list-style: none;
     margin: 0;
@@ -60,16 +154,37 @@ const t = SITE[lang].resume;
 
   li {
     display: grid;
-    grid-template-columns: minmax(110px, 150px) 1fr;
+    grid-template-columns: minmax(150px, 190px) 1fr;
     gap: 24px;
     padding: 22px 24px;
   }
 
-  .period {
+  .side {
+    display: grid;
+    align-content: start;
+    gap: 14px;
+    text-align: left;
+  }
+
+  .row {
+    display: grid;
+    gap: 3px;
+  }
+
+  .key {
     font-family: var(--mono);
-    font-size: 12px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
     color: var(--subtle);
-    padding-top: 5px;
+  }
+
+  .val {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--fg);
+    white-space: nowrap;
   }
 
   .title {
@@ -79,16 +194,82 @@ const t = SITE[lang].resume;
     letter-spacing: -0.015em;
   }
 
+  .dash {
+    margin: 0 14px;
+    color: var(--subtle);
+    font-weight: 400;
+  }
+
   .role {
     font-weight: 500;
-    color: var(--subtle);
+    color: var(--accent);
   }
 
   .ctx {
-    margin-top: 6px;
-    font-size: 14px;
-    color: var(--muted);
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
     line-height: 1.5;
+  }
+
+  .kind {
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--subtle);
+  }
+
+  .project {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .tasks {
+    margin-top: 20px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .tasks p {
+    margin: 0;
+    padding-left: 18px;
+    position: relative;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--fg);
+  }
+
+  .tasks p::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: calc(0.8em - 1px);
+    width: 10px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+
+  .stack {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .stack .tag {
+    font-size: 13px;
+    padding: 6px 14px;
+  }
+
+  .stack .method {
+    background: var(--line);
+    color: var(--fg);
   }
 
   @media (max-width: 640px) {

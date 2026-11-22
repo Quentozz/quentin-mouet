@@ -11,27 +11,51 @@ const t = SITE[lang];
 const entries = (await getCollection('cases'))
   .filter((e) => e.id.startsWith(`${lang}/`))
   .sort((a, b) => a.data.order - b.data.order);
+
+// Shown at first (all of them stay in the DOM), then revealed by each click on "show more".
+const PAGE_SIZE_DESKTOP = 6;
+const PAGE_SIZE_MOBILE = 3;
+
+const counts = {
+  all: entries.length,
+  pro: entries.filter((e) => e.data.category.includes('pro')).length,
+  perso: entries.filter((e) => e.data.category.includes('perso')).length,
+};
 ---
 
 <section id="cas" class="container cases">
   <div class="head">
     <div class="eyebrow">{t.cases.eyebrow}</div>
     <h2 class="h2">{t.cases.title}</h2>
+    <div class="intro">
+      <p>{t.cases.intro.lead}</p>
+      <ul>
+        <li><strong>{t.cases.intro.pro.label}</strong> — {t.cases.intro.pro.text}</li>
+        <li><strong>{t.cases.intro.perso.label}</strong> — {t.cases.intro.perso.text}</li>
+      </ul>
+    </div>
+    <div class="filters" role="group" aria-label={t.cases.filterLabel} hidden>
+      {
+        (['all', 'pro', 'perso'] as const).map((f) => (
+          <button type="button" class="filter" data-filter={f} aria-pressed={f === 'all' ? 'true' : 'false'}>
+            {t.cases.filters[f]}{f !== 'all' && <span class="count">{counts[f]}</span>}
+          </button>
+        ))
+      }
+    </div>
   </div>
   <div class="grid">
     {
-      entries.map((e) => {
+      entries.map((e, i) => {
         const d = e.data;
         const href = `/${lang}/${CASES_PATH[lang]}/${e.id.split('/')[1]}/`;
         return (
-          <a data-reveal class="card item" href={href}>
+          <a data-reveal class="card item" href={href} hidden={i >= PAGE_SIZE} data-extra={i >= PAGE_SIZE ? '' : undefined}>
             <div class="shot" role="img" aria-label={d.shot}>{d.shot}</div>
             <span class="eyebrow">{d.kind}</span>
             <h3>{d.title}</h3>
             <dl>
               <div><dt>{t.cases.problem}</dt><dd>{d.problem}</dd></div>
-              <div><dt>{t.cases.decision}</dt><dd>{d.decision}</dd></div>
-              <div><dt>{t.cases.result}</dt><dd>{d.result}</dd></div>
             </dl>
             <div class="chips">{d.stack.map((s) => <span class="tag">{s}</span>)}</div>
             <span class="read">{t.cases.read}</span>
@@ -40,7 +64,30 @@ const entries = (await getCollection('cases'))
       })
     }
   </div>
+  {
+    entries.length > PAGE_SIZE && (
+      <div class="more">
+        <button type="button" class="btn" data-more data-page-size={PAGE_SIZE}>
+          {t.cases.more}
+        </button>
+      </div>
+    )
+  }
+  <noscript><style>[data-extra] { display: flex !important; }</style></noscript>
 </section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-more]').forEach((button) => {
+    const size = Number(button.dataset.pageSize) || 6;
+    button.addEventListener('click', () => {
+      const hidden = document.querySelectorAll<HTMLElement>('#cas [data-extra][hidden]');
+      hidden.forEach((el, i) => {
+        if (i < size) el.hidden = false;
+      });
+      if (hidden.length <= size) button.parentElement?.remove();
+    });
+  });
+</script>
 
 <style>
   .cases {
@@ -55,10 +102,92 @@ const entries = (await getCollection('cases'))
     margin-bottom: 12px;
   }
 
+  .intro {
+    margin-top: 16px;
+    max-width: 62ch;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .intro p {
+    margin: 0 0 8px;
+    color: var(--fg);
+    font-weight: 500;
+  }
+
+  .intro ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  .intro strong {
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  .intro li + li {
+    margin-top: 6px;
+  }
+
+  .filters {
+    display: flex;
+    width: fit-content;
+    gap: 4px;
+    margin: 32px auto 0;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--bg);
+  }
+
+  .filters[hidden] {
+    display: none;
+  }
+
+  .filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+
+  .filter:hover {
+    color: var(--fg);
+  }
+
+  .filter[aria-pressed='true'] {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .count {
+    font-family: var(--mono);
+    font-size: 12px;
+    opacity: 0.75;
+  }
+
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
     gap: 20px;
+  }
+
+  .more {
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
   }
 
   .item {
@@ -70,6 +199,10 @@ const entries = (await getCollection('cases'))
     transition:
       border-color 0.2s,
       transform 0.2s;
+  }
+
+  .item[hidden] {
+    display: none;
   }
 
   .item:hover {

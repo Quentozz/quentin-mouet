@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Nav from './Nav.astro';
 import Footer from './Footer.astro';
+import PipelineDiagram from './PipelineDiagram.astro';
 import { SITE, CASES_PATH, type Lang } from '../data/site';
 
 interface Props {
@@ -37,6 +38,14 @@ const crumbsLd = {
   ],
 };
 const pageTitle = `${d.title} — Quentin Mouet`;
+// The "similar problem on your side?" call-to-action only makes sense on pure professional missions; personal projects and working practices point back to the other case studies.
+const showContact = !d.category.includes('perso');
+const problemTitle = d.problemLabel === 'need' ? L.need : L.problem;
+const related = (
+  await Promise.all((d.related ?? []).map(async (r) => ({ ...r, entry: await getEntry('cases', `${lang}/${r.slug}`) })))
+).filter((r) => r.entry);
+let n = 0;
+const num = () => String(++n).padStart(2, '0');
 const description = d.summary.startsWith('[') ? `${d.problem} ${d.decision}` : d.summary;
 ---
 
@@ -48,10 +57,52 @@ const description = d.summary.startsWith('[') ? `${d.problem} ${d.decision}` : d
         <a class="back eyebrow" href={`/${lang}/#cas`}>{L.back}</a>
         <span class="tag kind">{d.kind} · {d.period}</span>
         <h1>{d.title}</h1>
+        {d.hook && <p class="hook">{d.hook}</p>}
         <p class="summary">{d.summary}</p>
       </header>
 
-      <div class="container shotwrap"><div class="shot" role="img" aria-label={d.shot}>{d.shot}</div></div>
+      <div class="container shotwrap">
+        {
+          d.images?.length && d.imagesLayout === 'desktop' ? (
+            <div class="carousel" data-carousel>
+              <ul class="track">
+                {d.images.map((img) => (
+                  <li class="slide">
+                    <div class="frame win">
+                      <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                      <Image src={img.src} alt={img.alt} widths={[640, 960, 1440]} sizes="(max-width: 900px) 90vw, 820px" format="webp" quality={85} loading="eager" />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              {d.images.length > 1 && (
+                <>
+                  <button type="button" class="nav prev" data-dir="-1" aria-label={L.prev}>‹</button>
+                  <button type="button" class="nav next" data-dir="1" aria-label={L.next}>›</button>
+                </>
+              )}
+            </div>
+          ) : d.images?.length ? (
+            <ul class={`shots n${d.images.length}`}>
+              {d.images.map((img) => (
+                <li class="frame">
+                  <Image src={img.src} alt={img.alt} widths={[360, 540, 720]} sizes="(max-width: 760px) 78vw, 360px" format="webp" quality={85} loading="eager" />
+                </li>
+              ))}
+            </ul>
+          ) : d.diagram === 'pipeline' ? (
+            <PipelineDiagram lang={lang} label={d.shot} />
+          ) : d.diagram === 'zwift-bridge' ? (
+            <ZwiftBridgeDiagram lang={lang} label={d.shot} />
+          ) : d.diagram === 'ia-workflow' ? (
+            <IaWorkflowDiagram lang={lang} label={d.shot} />
+          ) : d.diagram === 'site-architecture' ? (
+            <SiteArchitectureDiagram lang={lang} label={d.shot} />
+          ) : (
+            <div class="shot" role="img" aria-label={d.shot}>{d.shot}</div>
+          )
+        }
+      </div>
 
       <div class="container layout">
         <aside class="card facts">
@@ -59,52 +110,83 @@ const description = d.summary.startsWith('[') ? `${d.problem} ${d.decision}` : d
           <div><div class="k">{L.team}</div><div>{d.team}</div></div>
           <div><div class="k">{L.duration}</div><div>{d.duration}</div></div>
           <div><div class="k">{L.stack}</div><div class="chips">{d.stack.map((s) => <span class="tag">{s}</span>)}</div></div>
+          {d.link && <div><div class="k">{L.link}</div><a class="plink" href={d.link.url} target="_blank" rel="noopener">{d.link.label} ↗</a></div>}
         </aside>
 
         <div class="content">
           <section>
-            <div class="eyebrow">01 / {L.problem.toLowerCase()}</div>
-            <h2>{L.problem}</h2>
+            <div class="eyebrow">{num()} / {problemTitle.toLowerCase()}</div>
+            <h2>{problemTitle}</h2>
             <p>{d.problem}</p>
           </section>
+          {
+            d.constraints?.length ? (
+              <section>
+                <div class="eyebrow">{num()} / {(d.constraintsLabel ?? L.constraints).toLowerCase()}</div>
+                <h2>{d.constraintsLabel ?? L.constraints}</h2>
+                <ul>{d.constraints.map((c) => <li>{c}</li>)}</ul>
+              </section>
+            ) : null
+          }
           <section>
-            <div class="eyebrow">02 / {L.constraints.toLowerCase()}</div>
-            <h2>{L.constraints}</h2>
-            <ul>{d.constraints.map((c) => <li>{c}</li>)}</ul>
-          </section>
-          <section>
-            <div class="eyebrow">03 / {L.decisions.toLowerCase()}</div>
+            <div class="eyebrow">{num()} / {L.decisions.toLowerCase()}</div>
             <h2>{L.decisions}</h2>
             <div class="decisions">
               {
                 d.decisions.map((x) => (
                   <div class="card dec">
                     <h3>{x.choice}</h3>
-                    <p>{x.detail} <span class="rej">{L.rejected} {x.rejected}</span></p>
+                    <p>{x.detail}</p>
+                    {x.rejected && <p class="rej">{L.rejected} {x.rejected}</p>}
                   </div>
                 ))
               }
             </div>
           </section>
           <section>
-            <div class="eyebrow">04 / {L.results.toLowerCase()}</div>
+            <div class="eyebrow">{num()} / {L.results.toLowerCase()}</div>
             <h2>{L.results}</h2>
-            <div class="metrics">
-              {d.results.map((r) => <div class="card metric"><div class="val">{r.value}</div><div class="lab">{r.label}</div></div>)}
-            </div>
+            {d.result && <p class="res">{d.result}</p>}
+            {
+              d.results?.length ? (
+                <div class="metrics">
+                  {d.results.map((r) => <div class:list={["card metric", { wide: r.value.length > 9 }]}><div class="val">{r.value}</div><div class="lab">{r.label}</div></div>)}
+                </div>
+              ) : null
+            }
           </section>
-          <section>
-            <div class="eyebrow">05 / {L.retro.toLowerCase()}</div>
-            <h2>{L.retro}</h2>
-            <p>{d.retro}</p>
-          </section>
+          {
+            d.retro ? (
+              <section>
+                <div class="eyebrow">{num()} / {L.retro.toLowerCase()}</div>
+                <h2>{L.retro}</h2>
+                {d.retro.split('\n\n').map((para) => <p>{para}</p>)}
+              </section>
+            ) : null
+          }
+          {
+            related.length ? (
+              <section>
+                <div class="eyebrow">{num()} / {L.related.toLowerCase()}</div>
+                <h2>{L.related}</h2>
+                <ul class="related">
+                  {related.map((r) => (
+                    <li>
+                      <a href={`/${lang}/${CASES_PATH[lang]}/${r.slug}/`}>{r.entry!.data.title}</a>
+                      <span>{r.note}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null
+          }
         </div>
       </div>
 
       <section class="container outro">
         <div class="card box">
-          <h2>{L.outroTitle}</h2>
-          <a class="cta" href={`/${lang}/#contact`}>{L.outroCta}</a>
+          <h2>{showContact ? L.outroTitle : L.moreTitle}</h2>
+          <a class="cta" href={showContact ? `/${lang}/#contact` : `/${lang}/#cas`}>{showContact ? L.outroCta : L.moreCta}</a>
         </div>
       </section>
     </article>
@@ -137,6 +219,13 @@ const description = d.summary.startsWith('[') ? `${d.problem} ${d.decision}` : d
     margin: 0 0 24px;
     max-width: 20ch;
     text-wrap: balance;
+  }
+
+  .hook {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--accent);
+    margin: 0 0 16px;
   }
 
   .summary {
@@ -260,8 +349,18 @@ const description = d.summary.startsWith('[') ? `${d.problem} ${d.decision}` : d
     font-size: 15px;
   }
 
-  .rej {
+  .dec .rej {
     color: var(--subtle);
+    margin-top: 10px;
+  }
+
+  .res {
+    margin: 0 0 20px;
+  }
+
+  .plink {
+    font-weight: 500;
+    word-break: break-word;
   }
 
   .metrics {
@@ -272,6 +371,17 @@ const description = d.summary.startsWith('[') ? `${d.problem} ${d.decision}` : d
 
   .metric {
     padding: 22px;
+  }
+
+  /* long text values (e.g. "Plusieurs centaines") take two columns so they don't overflow */
+  .metric.wide {
+    grid-column: span 2;
+  }
+
+  @media (max-width: 420px) {
+    .metric.wide {
+      grid-column: auto;
+    }
   }
 
   .val {
@@ -286,6 +396,36 @@ const description = d.summary.startsWith('[') ? `${d.problem} ${d.decision}` : d
     font-size: 14px;
     color: var(--muted);
     margin-top: 6px;
+  }
+
+  .content .related {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  .related li {
+    max-width: none;
+    display: grid;
+    gap: 4px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+
+  .related a {
+    font-family: var(--display);
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .related span {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.5;
   }
 
   .outro {
