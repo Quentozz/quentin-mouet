@@ -23,7 +23,7 @@ const counts = {
 };
 ---
 
-<section id="cas" class="container cases">
+<section id="cas" class="container cases" data-paged data-size-mobile={PAGE_SIZE_MOBILE} data-size-desktop={PAGE_SIZE_DESKTOP}>
   <div class="head">
     <div class="eyebrow">{t.cases.eyebrow}</div>
     <h2 class="h2">{t.cases.title}</h2>
@@ -46,11 +46,11 @@ const counts = {
   </div>
   <div class="grid">
     {
-      entries.map((e, i) => {
+      entries.map((e) => {
         const d = e.data;
         const href = `/${lang}/${CASES_PATH[lang]}/${e.id.split('/')[1]}/`;
         return (
-          <a data-reveal class="card item" href={href} hidden={i >= PAGE_SIZE} data-extra={i >= PAGE_SIZE ? '' : undefined}>
+          <a data-reveal data-page-item class="card item" href={href}>
             <div class="shot" role="img" aria-label={d.shot}>{d.shot}</div>
             <span class="eyebrow">{d.kind}</span>
             <h3>{d.title}</h3>
@@ -64,29 +64,13 @@ const counts = {
       })
     }
   </div>
-  {
-    entries.length > PAGE_SIZE && (
-      <div class="more">
-        <button type="button" class="btn" data-more data-page-size={PAGE_SIZE}>
-          {t.cases.more}
-        </button>
-      </div>
-    )
-  }
-  <noscript><style>[data-extra] { display: flex !important; }</style></noscript>
+  <div class="more" hidden>
+    <button type="button" class="btn" data-more>{t.cases.more}</button>
+  </div>
 </section>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>('[data-more]').forEach((button) => {
-    const size = Number(button.dataset.pageSize) || 6;
-    button.addEventListener('click', () => {
-      const hidden = document.querySelectorAll<HTMLElement>('#cas [data-extra][hidden]');
-      hidden.forEach((el, i) => {
-        if (i < size) el.hidden = false;
-      });
-      if (hidden.length <= size) button.parentElement?.remove();
-    });
-  });
+  import '../scripts/paged.ts';
 </script>
 
 <style>
@@ -199,10 +183,6 @@ const counts = {
     transition:
       border-color 0.2s,
       transform 0.2s;
-  }
-
-  .item[hidden] {
-    display: none;
   }
 
   .item:hover {

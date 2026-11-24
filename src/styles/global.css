@@ -177,6 +177,10 @@ a:hover {
   transform: translateY(22px);
 }
 
+[data-paged] [hidden] {
+  display: none !important;
+}
+
 [data-reveal][data-shown='1'] {
   opacity: 1;
   transform: none;
