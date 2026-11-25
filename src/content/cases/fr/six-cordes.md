@@ -15,7 +15,7 @@ decision: Réduire le projet à l'essentiel de ce qu'il faut valider. Deux écra
 result: "Les deux écrans tournent sur un émulateur Android Studio : un tick passif, un combo à chaque tape sur les six cordes, un duel animé contre un boss et deux thèmes échangeables à chaud. Le rendu est validé, le projet attend sa direction artistique."
 constraints:
   - Rester fidèle à la maquette, jusqu'aux couleurs, aux typographies et aux animations.
-  - Pas d'illustrations dédiées pour l'instant : personnages et décors sont dessinés en code.
+  - "Pas d'illustrations dédiées pour l'instant : personnages et décors sont dessinés en code."
   - Des personnages inspirés des légendes de la guitare, sans ressembler à de vrais musiciens.
   - Un périmètre volontairement réduit à deux écrans sur cinq.
 decisions:
