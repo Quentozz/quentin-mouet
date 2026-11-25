@@ -46,4 +46,5 @@ results:
   - { value: "100 %", label: "du contenu dans le HTML, même quand l'affichage est progressif" }
   - { value: "0", label: "framework d'interface chargé dans le navigateur" }
 shot: schéma de l'architecture du site
+diagram: site-architecture
 ---

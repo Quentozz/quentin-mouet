@@ -1,0 +1,141 @@
+---
+import type { Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  label: string;
+}
+
+const { lang, label } = Astro.props;
+
+const T = {
+  fr: {
+    left: 'Dans un framework',
+    right: 'Ce que nous avons utilisé : le standard natif',
+    rows: [
+      ['Composants réutilisables', 'Web Components (éléments personnalisés)'],
+      ['Styles isolés par composant', 'Shadow DOM'],
+      ['Champs de formulaire contrôlés', 'Éléments associés aux formulaires'],
+      ['Synchronisation des données en direct', 'Server-Sent Events, abonnement par canal'],
+      ['Bibliothèque de dates', 'API Temporal (polyfill)'],
+      ['Bundler et modules', 'Modules ES natifs, minification seule'],
+      ['Utilitaires et promesses (jQuery)', 'JavaScript natif et Promise, jQuery retiré'],
+    ],
+  },
+  en: {
+    left: 'In a framework',
+    right: 'What we used: the native standard',
+    rows: [
+      ['Reusable components', 'Web Components (custom elements)'],
+      ['Per-component isolated styles', 'Shadow DOM'],
+      ['Controlled form fields', 'Form-associated elements'],
+      ['Live data synchronisation', 'Server-Sent Events, per-channel subscriptions'],
+      ['Date library', 'Temporal API (polyfill)'],
+      ['Bundler and modules', 'Native ES modules, minification only'],
+      ['Utilities and promises (jQuery)', 'Native JavaScript and Promise, jQuery removed'],
+    ],
+  },
+}[lang];
+---
+
+<figure class="diagram" role="img" aria-label={label}>
+  <div class="head">
+    <span class="tag">{T.left}</span>
+    <span class="spacer" aria-hidden="true"></span>
+    <span class="tag accent">{T.right}</span>
+  </div>
+  <div class="rows">
+    {
+      T.rows.map(([a, b]) => (
+        <div class="row">
+          <div class="step">{a}</div>
+          <span class="arrow" aria-hidden="true"></span>
+          <div class="step build">{b}</div>
+        </div>
+      ))
+    }
+  </div>
+</figure>
+
+<style>
+  .diagram {
+    margin: 0;
+    container-type: inline-size;
+    padding: clamp(16px, 3vw, 28px);
+    display: grid;
+    gap: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+  }
+
+  .head,
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 28px 1.3fr;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .tag.accent {
+    background: var(--accent-soft);
+    color: var(--accent-soft-ink);
+    justify-self: start;
+  }
+
+  .tag {
+    justify-self: start;
+  }
+
+  .rows {
+    display: grid;
+    gap: 8px;
+  }
+
+  .step {
+    padding: 10px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.35;
+    color: var(--muted);
+    background: var(--bg);
+  }
+
+  .step.build {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-soft-ink);
+    font-weight: 500;
+  }
+
+  .arrow {
+    justify-self: center;
+    width: 14px;
+    height: 14px;
+    border-top: 2px solid var(--subtle);
+    border-right: 2px solid var(--subtle);
+    transform: rotate(45deg);
+    margin-left: -6px;
+  }
+
+  @container (max-width: 560px) {
+    .head {
+      grid-template-columns: 1fr;
+    }
+
+    .head .spacer {
+      display: none;
+    }
+
+    .row {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+
+    .arrow {
+      transform: rotate(135deg);
+      margin: -2px 0;
+    }
+  }
+</style>

@@ -1,6 +1,18 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import { SITE, CASES_PATH, type Lang } from '../data/site';
+import PipelineDiagram from './PipelineDiagram.astro';
+import GraphqlDiagram from './GraphqlDiagram.astro';
+import MonorepoDiagram from './MonorepoDiagram.astro';
+import RolesDiagram from './RolesDiagram.astro';
+import BillingDiagram from './BillingDiagram.astro';
+import PrintingDiagram from './PrintingDiagram.astro';
+import GitFlowDiagram from './GitFlowDiagram.astro';
+import WebStandardsDiagram from './WebStandardsDiagram.astro';
+import ZwiftBridgeDiagram from './ZwiftBridgeDiagram.astro';
+import IaWorkflowDiagram from './IaWorkflowDiagram.astro';
+import SiteArchitectureDiagram from './SiteArchitectureDiagram.astro';
 
 interface Props {
   lang: Lang;
@@ -50,8 +62,34 @@ const counts = {
         const d = e.data;
         const href = `/${lang}/${CASES_PATH[lang]}/${e.id.split('/')[1]}/`;
         return (
-          <a data-reveal data-page-item class="card item" href={href}>
-            <div class="shot" role="img" aria-label={d.shot}>{d.shot}</div>
+          <a data-reveal data-page-item data-category={d.category.join(' ')} class="card item" href={href}>
+            <div class="thumb" aria-hidden="true">
+              {
+                d.images?.length && d.imagesLayout === 'desktop' ? (
+                  <Image src={d.images[0].src} alt="" widths={[360, 640]} sizes="(max-width: 700px) 90vw, 400px" format="webp" quality={80} class="cover" />
+                ) : d.images?.length ? (
+                  <div class="phones">
+                    {d.images.slice(0, 3).map((img) => (
+                      <Image src={img.src} alt="" widths={[160, 320]} sizes="130px" format="webp" quality={80} />
+                    ))}
+                  </div>
+                ) : d.diagram ? (
+                  <div class="scaled" data-scaled>
+                    {d.diagram === 'pipeline' && <PipelineDiagram lang={lang} label="" />}
+                    {d.diagram === 'graphql-architecture' && <GraphqlDiagram lang={lang} label="" />}
+                    {d.diagram === 'monorepo-layers' && <MonorepoDiagram lang={lang} label="" />}
+                    {d.diagram === 'roles-model' && <RolesDiagram lang={lang} label="" />}
+                    {d.diagram === 'billing-backoffice' && <BillingDiagram lang={lang} label="" />}
+                    {d.diagram === 'printing-flow' && <PrintingDiagram lang={lang} label="" />}
+                    {d.diagram === 'git-workflow' && <GitFlowDiagram lang={lang} label="" />}
+                    {d.diagram === 'web-standards' && <WebStandardsDiagram lang={lang} label="" />}
+                    {d.diagram === 'zwift-bridge' && <ZwiftBridgeDiagram lang={lang} label="" />}
+                    {d.diagram === 'ia-workflow' && <IaWorkflowDiagram lang={lang} label="" />}
+                    {d.diagram === 'site-architecture' && <SiteArchitectureDiagram lang={lang} label="" />}
+                  </div>
+                ) : null
+              }
+            </div>
             <span class="eyebrow">{d.kind}</span>
             <h3>{d.title}</h3>
             <dl>
@@ -71,6 +109,17 @@ const counts = {
 
 <script>
   import '../scripts/paged.ts';
+
+  // Diagram thumbnails: laid out at a fixed desktop width, then scaled down to the card width.
+  const BASE = 920;
+  document.querySelectorAll<HTMLElement>('[data-scaled]').forEach((el) => {
+    const box = el.parentElement!;
+    const fit = () => {
+      if (box.clientWidth) el.style.transform = `scale(${box.clientWidth / BASE})`;
+    };
+    new ResizeObserver(fit).observe(box);
+    fit();
+  });
 </script>
 
 <style>
@@ -191,18 +240,54 @@ const counts = {
     color: var(--fg);
   }
 
-  .shot {
+  .thumb {
+    position: relative;
     aspect-ratio: 16 / 10;
     border-radius: 12px;
+    overflow: hidden;
     background: linear-gradient(135deg, var(--accent-soft), var(--line));
+  }
+
+  .thumb :global(.cover) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+    display: block;
+  }
+
+  .phones {
+    height: 100%;
     display: flex;
-    align-items: center;
     justify-content: center;
-    text-align: center;
-    padding: 12px;
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--subtle);
+    gap: 12px;
+    padding: 16px 16px 0;
+  }
+
+  .phones :global(img) {
+    width: 30%;
+    max-width: 130px;
+    height: auto;
+    align-self: flex-start;
+    border: 1px solid var(--line-strong);
+    border-radius: 14px 14px 0 0;
+    box-shadow: 0 8px 20px var(--shadow);
+  }
+
+  .scaled {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 920px;
+    transform-origin: top left;
+    transform: scale(0.4);
+    pointer-events: none;
+  }
+
+  .scaled :global(.diagram) {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
   }
 
   h3 {

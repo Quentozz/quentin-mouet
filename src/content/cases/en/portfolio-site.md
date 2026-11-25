@@ -46,4 +46,5 @@ results:
   - { value: "100%", label: "of the content in the HTML, even when the display is progressive" }
   - { value: "0", label: "UI framework loaded in the browser" }
 shot: site architecture diagram
+diagram: site-architecture
 ---

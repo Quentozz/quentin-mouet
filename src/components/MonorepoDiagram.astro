@@ -1,0 +1,244 @@
+---
+import type { Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  label: string;
+}
+
+const { lang, label } = Astro.props;
+
+const T = {
+  fr: {
+    before: 'Avant',
+    after: 'Après',
+    beforeNote: 'bibliothèques en parallèle · copies qui divergent',
+    afterNote: 'des couches imbriquables · premiers exemples posés',
+    blocks: [
+      'Composants (TypeScript)',
+      'Composants (JavaScript)',
+      'Vues de données',
+      'Modèles de données',
+      'Application et ses propres composants',
+    ],
+    dupLabel: 'recopiés à chaque endroit',
+    dup: ['Traductions', 'Constantes', 'Hooks', 'Utilitaires'],
+    base: 'Base partagée',
+    baseSub: 'une source unique : traductions, constantes, hooks, utilitaires, types',
+    lib: 'Bibliothèque graphique',
+    libNote: 'aucun appel réseau',
+    atomic: 'Composants atomiques',
+    functional: 'Composants fonctionnels',
+    app: 'Fonctionnalités',
+    appSub: 'la logique propre à l’application',
+  },
+  en: {
+    before: 'Before',
+    after: 'After',
+    beforeNote: 'parallel libraries · copies that drift apart',
+    afterNote: 'nestable layers · first examples in place',
+    blocks: [
+      'Components (TypeScript)',
+      'Components (JavaScript)',
+      'Data views',
+      'Data models',
+      'Application and its own components',
+    ],
+    dupLabel: 'copied in each place',
+    dup: ['Translations', 'Constants', 'Hooks', 'Utilities'],
+    base: 'Shared base',
+    baseSub: 'a single source: translations, constants, hooks, utilities, types',
+    lib: 'Graphic library',
+    libNote: 'no network call',
+    atomic: 'Atomic components',
+    functional: 'Functional components',
+    app: 'Features',
+    appSub: 'the application’s own logic',
+  },
+}[lang];
+---
+
+<figure class="diagram" role="img" aria-label={label}>
+  <div class="lane">
+    <div class="head"><span class="tag">{T.before}</span><span class="note">{T.beforeNote}</span></div>
+    <div class="blocks">
+      {T.blocks.map((b) => <div class="step">{b}</div>)}
+    </div>
+    <div class="dups">
+      <span class="glabel">{T.dupLabel}</span>
+      {T.dup.map((d) => <span class="pill">{d}</span>)}
+    </div>
+  </div>
+
+  <div class="lane">
+    <div class="head"><span class="tag accent">{T.after}</span><span class="note">{T.afterNote}</span></div>
+    <div class="flow">
+      <div class="step build strong"><b>{T.base}</b><span>{T.baseSub}</span></div>
+      <span class="arrow" aria-hidden="true"></span>
+      <div class="group">
+        <span class="glabel">{T.lib} · {T.libNote}</span>
+        <div class="chain">
+          <div class="step build">{T.atomic}</div>
+          <span class="arrow" aria-hidden="true"></span>
+          <div class="step build">{T.functional}</div>
+        </div>
+      </div>
+      <span class="arrow" aria-hidden="true"></span>
+      <div class="step strong"><b>{T.app}</b><span>{T.appSub}</span></div>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .diagram {
+    margin: 0;
+    container-type: inline-size;
+    padding: clamp(16px, 3vw, 28px);
+    display: grid;
+    gap: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .note {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--subtle);
+  }
+
+  .tag.accent {
+    background: var(--accent-soft);
+    color: var(--accent-soft-ink);
+  }
+
+  .blocks {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+
+  .dups {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 10px 12px;
+    border: 1px dashed var(--line-strong);
+    border-radius: 12px;
+  }
+
+  .pill {
+    padding: 3px 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 12.5px;
+    color: var(--muted);
+    background: var(--bg);
+  }
+
+  .flow,
+  .chain {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .step {
+    flex: 1 1 0;
+    min-width: 0;
+    display: grid;
+    gap: 4px;
+    padding: 12px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.35;
+    color: var(--muted);
+    background: var(--bg);
+    text-align: left;
+  }
+
+  .step b {
+    font-family: var(--display);
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--fg);
+  }
+
+  .step span {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .step.build,
+  .step.strong {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-soft-ink);
+  }
+
+  .step.build b,
+  .step.strong b {
+    color: var(--accent-soft-ink);
+  }
+
+  .group {
+    flex: 2 1 0;
+    min-width: 0;
+    display: grid;
+    gap: 8px;
+    padding: 10px;
+    border: 1px dashed var(--accent);
+    border-radius: 14px;
+  }
+
+  .glabel {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+  }
+
+  .dups .glabel {
+    color: var(--subtle);
+  }
+
+  .arrow {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-top: 2px solid var(--subtle);
+    border-right: 2px solid var(--subtle);
+    transform: rotate(45deg);
+    margin: 0 4px 0 -4px;
+  }
+
+  @container (max-width: 760px) {
+    .blocks {
+      grid-template-columns: 1fr;
+    }
+
+    .flow,
+    .chain {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .arrow {
+      align-self: center;
+      transform: rotate(135deg);
+      margin: -2px 0 2px;
+    }
+  }
+</style>

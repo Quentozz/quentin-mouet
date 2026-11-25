@@ -1,9 +1,20 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import { getEntry, type CollectionEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Nav from './Nav.astro';
 import Footer from './Footer.astro';
 import PipelineDiagram from './PipelineDiagram.astro';
+import GraphqlDiagram from './GraphqlDiagram.astro';
+import MonorepoDiagram from './MonorepoDiagram.astro';
+import RolesDiagram from './RolesDiagram.astro';
+import BillingDiagram from './BillingDiagram.astro';
+import PrintingDiagram from './PrintingDiagram.astro';
+import GitFlowDiagram from './GitFlowDiagram.astro';
+import WebStandardsDiagram from './WebStandardsDiagram.astro';
+import ZwiftBridgeDiagram from './ZwiftBridgeDiagram.astro';
+import IaWorkflowDiagram from './IaWorkflowDiagram.astro';
+import SiteArchitectureDiagram from './SiteArchitectureDiagram.astro';
+import { Image } from 'astro:assets';
 import { SITE, CASES_PATH, type Lang } from '../data/site';
 
 interface Props {
@@ -92,6 +103,20 @@ const description = d.summary.startsWith('[') ? `${d.problem} ${d.decision}` : d
             </ul>
           ) : d.diagram === 'pipeline' ? (
             <PipelineDiagram lang={lang} label={d.shot} />
+          ) : d.diagram === 'graphql-architecture' ? (
+            <GraphqlDiagram lang={lang} label={d.shot} />
+          ) : d.diagram === 'monorepo-layers' ? (
+            <MonorepoDiagram lang={lang} label={d.shot} />
+          ) : d.diagram === 'roles-model' ? (
+            <RolesDiagram lang={lang} label={d.shot} />
+          ) : d.diagram === 'billing-backoffice' ? (
+            <BillingDiagram lang={lang} label={d.shot} />
+          ) : d.diagram === 'printing-flow' ? (
+            <PrintingDiagram lang={lang} label={d.shot} />
+          ) : d.diagram === 'git-workflow' ? (
+            <GitFlowDiagram lang={lang} label={d.shot} />
+          ) : d.diagram === 'web-standards' ? (
+            <WebStandardsDiagram lang={lang} label={d.shot} />
           ) : d.diagram === 'zwift-bridge' ? (
             <ZwiftBridgeDiagram lang={lang} label={d.shot} />
           ) : d.diagram === 'ia-workflow' ? (
@@ -252,6 +277,140 @@ const description = d.summary.startsWith('[') ? `${d.problem} ${d.decision}` : d
     font-family: var(--mono);
     font-size: 12px;
     color: var(--subtle);
+  }
+
+  .shots {
+    list-style: none;
+    margin: 0;
+    padding: 28px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    background: linear-gradient(135deg, var(--accent-soft), var(--line));
+    border-radius: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .frame {
+    flex: 0 0 auto;
+    width: min(300px, 78vw);
+    scroll-snap-align: center;
+    border: 1px solid var(--line-strong);
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--surface);
+    box-shadow: 0 12px 32px var(--shadow);
+  }
+
+  .frame :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 760px) {
+    .shots {
+      padding: 18px;
+      justify-content: flex-start;
+    }
+  }
+
+  /* desktop layout: large screenshots in a sober browser-window frame, in a carousel (auto-advance + arrows) */
+  .carousel {
+    position: relative;
+    background: linear-gradient(135deg, var(--accent-soft), var(--line));
+    border-radius: 20px;
+  }
+
+  .track {
+    list-style: none;
+    margin: 0;
+    padding: 28px 0;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .slide {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 56px;
+    box-sizing: border-box;
+  }
+
+  .win {
+    width: min(860px, 100%);
+    border-radius: 12px;
+  }
+
+  .nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--fg);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 6px 16px var(--shadow);
+  }
+
+  .nav:hover {
+    color: var(--accent);
+  }
+
+  .prev {
+    left: 6px;
+  }
+
+  .next {
+    right: 6px;
+  }
+
+  .bar {
+    display: flex;
+    gap: 6px;
+    padding: 10px 12px;
+    background: var(--line);
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .bar i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+
+  @media (max-width: 760px) {
+    .slide {
+      padding: 0 12px;
+    }
+
+    .track {
+      padding: 14px 0;
+    }
+
+    .nav {
+      width: 36px;
+      height: 36px;
+      top: auto;
+      bottom: 6px;
+      transform: none;
+    }
   }
 
   .layout {
@@ -468,3 +627,36 @@ const description = d.summary.startsWith('[') ? `${d.problem} ${d.decision}` : d
     color: var(--cta-btn-ink);
   }
 </style>
+
+<script>
+  const AUTO_MS = 5000;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('.track')!;
+    const slides = track.children.length;
+    if (slides < 2) return;
+    const go = (dir: number) => {
+      const w = track.clientWidth;
+      const i = Math.round(track.scrollLeft / w);
+      const next = (i + dir + slides) % slides;
+      track.scrollTo({ left: next * w, behavior: reduced ? 'auto' : 'smooth' });
+    };
+    let timer: number | undefined;
+    const stop = () => window.clearInterval(timer);
+    const start = () => {
+      stop();
+      if (!reduced) timer = window.setInterval(() => go(1), AUTO_MS);
+    };
+    root.querySelectorAll<HTMLButtonElement>('.nav').forEach((b) =>
+      b.addEventListener('click', () => {
+        go(Number(b.dataset.dir));
+        start();
+      }),
+    );
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', start);
+    root.addEventListener('focusin', stop);
+    root.addEventListener('focusout', start);
+    start();
+  });
+</script>

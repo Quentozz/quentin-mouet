@@ -31,7 +31,7 @@ const cases = defineCollection({
       retro: z.string().optional(),
       related: z.array(z.object({ slug: z.string(), note: z.string() })).optional(), // other case studies to read next: slug (same in both languages) + one sentence on the link
       shot: z.string(),
-      diagram: z.enum(['pipeline', 'graphql-architecture', 'monorepo-layers', 'zwift-bridge', 'ia-workflow', 'site-architecture']).optional(), // inline SVG shown instead of the placeholder frame
+      diagram: z.enum(['pipeline', 'graphql-architecture', 'monorepo-layers', 'roles-model', 'billing-backoffice', 'printing-flow', 'git-workflow', 'web-standards', 'zwift-bridge', 'ia-workflow', 'site-architecture']).optional(), // inline SVG shown instead of the placeholder frame
       images: z.array(z.object({ src: image(), alt: z.string() })).max(5).optional(), // real screenshots, shown instead of the diagram/placeholder
       imagesLayout: z.enum(['phone', 'desktop']).optional(), // frame style for `images`: phone (default) or browser window
     }).refine((d) => d.result || d.results?.length, { message: 'A case needs a result: `result` (text) and/or `results` (figures)' }),

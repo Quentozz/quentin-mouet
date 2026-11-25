@@ -12,12 +12,15 @@ const T = {
   fr: {
     before: 'Avant',
     after: 'Après',
-    beforeNote: '1 job séquentiel · ~20 min',
-    afterNote: 'étapes parallèles · ÷2',
-    seq: ['Images Docker', 'Build dashboard', 'Push · pull des images', 'S3 · migrations · démarrage', 'CloudFront · Sentry'],
+    beforeNote: '1 seul job, tout à la suite · ~20 min',
+    afterNote: 'étapes parallèles · ~10 min',
+    builds: ['Build images Docker', 'Build logiciel SaaS', 'Build plugin Outlook'],
+    seq: ['Push · pull des images', 'S3 · migrations · démarrage', 'CloudFront · Sentry'],
+    seqLabel: 'les uns après les autres',
+    rebuild: 'packages reconstruits',
     prep: 'Préparation',
     prepSub: 'packages partagés, construits une seule fois',
-    par: ['Images Docker', 'Dashboard', 'Add-in Outlook'],
+    par: ['Build images Docker', 'Build logiciel SaaS', 'Build plugin Outlook'],
     parLabel: 'en parallèle',
     deploy: 'Déploiement',
     deploySub: 'push · pull, S3, migrations, démarrage, CloudFront, Sentry',
@@ -25,12 +28,15 @@ const T = {
   en: {
     before: 'Before',
     after: 'After',
-    beforeNote: '1 sequential job · ~20 min',
-    afterNote: 'parallel stages · ÷2',
-    seq: ['Docker images', 'Dashboard build', 'Push · pull images', 'S3 · migrations · start', 'CloudFront · Sentry'],
+    beforeNote: '1 single job, everything in a row · ~20 min',
+    afterNote: 'parallel stages · ~10 min',
+    builds: ['Docker images build', 'SaaS software build', 'Outlook plugin build'],
+    seq: ['Push · pull images', 'S3 · migrations · start', 'CloudFront · Sentry'],
+    seqLabel: 'one after the other',
+    rebuild: 'packages rebuilt',
     prep: 'Preparation',
     prepSub: 'shared packages, built only once',
-    par: ['Docker images', 'Dashboard', 'Outlook add-in'],
+    par: ['Docker images build', 'SaaS software build', 'Outlook plugin build'],
     parLabel: 'in parallel',
     deploy: 'Deployment',
     deploySub: 'push · pull, S3, migrations, start, CloudFront, Sentry',
@@ -42,10 +48,26 @@ const T = {
   <div class="lane">
     <div class="head"><span class="tag">{T.before}</span><span class="note">{T.beforeNote}</span></div>
     <div class="flow">
+      <div class="group seq">
+        <span class="glabel">{T.seqLabel}</span>
+        <div class="chain">
+          {
+            T.builds.map((s, i) => (
+              <>
+                {i > 0 && <span class="arrow" aria-hidden="true" />}
+                <div class="step build">
+                  {s}
+                  <small>+ {T.rebuild}</small>
+                </div>
+              </>
+            ))
+          }
+        </div>
+      </div>
       {
-        T.seq.map((s, i) => (
+        T.seq.map((s) => (
           <>
-            {i > 0 && <span class="arrow" aria-hidden="true" />}
+            <span class="arrow" aria-hidden="true" />
             <div class="step">{s}</div>
           </>
         ))
@@ -60,7 +82,7 @@ const T = {
       <span class="arrow" aria-hidden="true"></span>
       <div class="group">
         <span class="glabel">{T.parLabel}</span>
-        {T.par.map((s) => <div class="step">{s}</div>)}
+        {T.par.map((s) => <div class="step build">{s}</div>)}
       </div>
       <span class="arrow" aria-hidden="true"></span>
       <div class="step strong"><b>{T.deploy}</b><span>{T.deploySub}</span></div>
@@ -71,7 +93,8 @@ const T = {
 <style>
   .diagram {
     margin: 0;
-    padding: 28px;
+    container-type: inline-size;
+    padding: clamp(16px, 3vw, 28px);
     display: grid;
     gap: 28px;
     background: var(--surface);
@@ -117,6 +140,19 @@ const T = {
     text-align: center;
   }
 
+  .step.build {
+    color: var(--accent-soft-ink);
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+
+  .step.build small {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
   .step.strong {
     display: grid;
     gap: 4px;
@@ -146,6 +182,21 @@ const T = {
     border-radius: 14px;
   }
 
+  .group.seq {
+    flex: 3 1 0;
+    border-color: var(--line-strong);
+  }
+
+  .group.seq .glabel {
+    color: var(--subtle);
+  }
+
+  .chain {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
   .glabel {
     font-family: var(--mono);
     font-size: 11px;
@@ -164,12 +215,9 @@ const T = {
     margin: 0 4px 0 -4px;
   }
 
-  @media (max-width: 760px) {
-    .diagram {
-      padding: 18px;
-    }
-
-    .flow {
+  @container (max-width: 760px) {
+    .flow,
+    .chain {
       flex-direction: column;
       align-items: stretch;
     }

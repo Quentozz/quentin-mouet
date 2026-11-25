@@ -1,0 +1,222 @@
+---
+import type { Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  label: string;
+}
+
+const { lang, label } = Astro.props;
+
+const T = {
+  fr: {
+    before: 'Avant',
+    after: 'Après',
+    beforeNote: '4 rôles figés · droits décidés une fois pour toutes',
+    roles: ['Rôle 1', 'Rôle 2', 'Rôle 3', 'Rôle 4'],
+    fixed: 'Droits figés dans le code',
+    fixedSub: 'identiques pour tous les clients',
+    afterNote: 'rôles à la volée · droits vérifiés avant chaque action',
+    custom: 'Rôle créé par le client',
+    customSub: 'il coche les droits voulus par thématique',
+    rights: 'Droits par thématique',
+    specs: 'Specs',
+    specsSub: '70 à 80 · lecture, écriture, mise à jour, suppression',
+    final: 'État final',
+    finalSub: '~60 · un droit de gestion regroupe le CRUD, profils par défaut',
+    check: 'Vérifié à chaque action',
+    api: 'API',
+    apiSub: 'middleware avant le traitement',
+    ui: 'Interface',
+    uiSub: 'affichage adapté au rôle',
+  },
+  en: {
+    before: 'Before',
+    after: 'After',
+    beforeNote: '4 fixed roles · rights decided once and for all',
+    roles: ['Role 1', 'Role 2', 'Role 3', 'Role 4'],
+    fixed: 'Rights fixed in the code',
+    fixedSub: 'the same for every customer',
+    afterNote: 'roles on the fly · rights checked before every action',
+    custom: 'Role created by the customer',
+    customSub: 'they tick the rights they want per theme',
+    rights: 'Rights per theme',
+    specs: 'Specs',
+    specsSub: '70 to 80 · read, write, update, delete',
+    final: 'Final state',
+    finalSub: '~60 · one management right groups the CRUD, default profiles',
+    check: 'Checked on every action',
+    api: 'API',
+    apiSub: 'middleware before processing',
+    ui: 'Interface',
+    uiSub: 'display adapted to the role',
+  },
+}[lang];
+---
+
+<figure class="diagram" role="img" aria-label={label}>
+  <div class="lane">
+    <div class="head"><span class="tag">{T.before}</span><span class="note">{T.beforeNote}</span></div>
+    <div class="flow">
+      <div class="group muted">
+        <div class="roles">{T.roles.map((r) => <div class="step">{r}</div>)}</div>
+      </div>
+      <span class="arrow" aria-hidden="true"></span>
+      <div class="step weak"><b>{T.fixed}</b><span>{T.fixedSub}</span></div>
+    </div>
+  </div>
+
+  <div class="lane">
+    <div class="head"><span class="tag accent">{T.after}</span><span class="note">{T.afterNote}</span></div>
+    <div class="flow">
+      <div class="step strong"><b>{T.custom}</b><span>{T.customSub}</span></div>
+      <span class="arrow" aria-hidden="true"></span>
+      <div class="group">
+        <span class="glabel">{T.rights}</span>
+        <div class="step build"><b>{T.specs}</b><span>{T.specsSub}</span></div>
+        <div class="step build"><b>{T.final}</b><span>{T.finalSub}</span></div>
+      </div>
+      <span class="arrow" aria-hidden="true"></span>
+      <div class="group muted">
+        <span class="glabel">{T.check}</span>
+        <div class="step"><b>{T.api}</b><span>{T.apiSub}</span></div>
+        <div class="step"><b>{T.ui}</b><span>{T.uiSub}</span></div>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .diagram {
+    margin: 0;
+    container-type: inline-size;
+    padding: clamp(16px, 3vw, 28px);
+    display: grid;
+    gap: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .note {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--subtle);
+  }
+
+  .tag.accent {
+    background: var(--accent-soft);
+    color: var(--accent-soft-ink);
+  }
+
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .roles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .step {
+    flex: 1 1 0;
+    min-width: 0;
+    display: grid;
+    gap: 4px;
+    padding: 12px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.35;
+    color: var(--muted);
+    background: var(--bg);
+    text-align: left;
+  }
+
+  .step b {
+    font-family: var(--display);
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--fg);
+  }
+
+  .step span {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .step.build,
+  .step.strong {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+
+  .step.build b,
+  .step.strong b {
+    color: var(--accent-soft-ink);
+  }
+
+  .step.weak {
+    border-style: dashed;
+  }
+
+  .group {
+    flex: 1 1 0;
+    min-width: 0;
+    display: grid;
+    gap: 8px;
+    padding: 10px;
+    border: 1px dashed var(--accent);
+    border-radius: 14px;
+  }
+
+  .group.muted {
+    border-color: var(--line-strong);
+  }
+
+  .glabel {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+  }
+
+  .group.muted .glabel {
+    color: var(--subtle);
+  }
+
+  .arrow {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-top: 2px solid var(--subtle);
+    border-right: 2px solid var(--subtle);
+    transform: rotate(45deg);
+    margin: 0 4px 0 -4px;
+  }
+
+  @container (max-width: 760px) {
+    .flow {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .arrow {
+      align-self: center;
+      transform: rotate(135deg);
+      margin: -2px 0 2px;
+    }
+  }
+</style>

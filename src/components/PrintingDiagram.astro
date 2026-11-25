@@ -1,0 +1,318 @@
+---
+import type { Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  label: string;
+}
+
+const { lang, label } = Astro.props;
+
+const T = {
+  fr: {
+    before: 'Avant',
+    beforeNote: 'chaque préparateur imprime à la main, commande par commande',
+    manual: 'Pour chaque commande',
+    manualSteps: ['Ouvrir les documents dans l’interface', 'Choisir la bonne imprimante pour chacun', 'Récupérer, trier et ranger les feuilles'],
+    after: 'Après',
+    afterNote: 'un clic dans PrestaShop, tout sort automatiquement, dans l’ordre',
+    scenario: 'Scénario PrestaShop',
+    scenarioSub: 'prend les 6 prochaines commandes',
+    queue: 'Table des documents',
+    queueSub: 'PDF en attente, drapeau « téléchargé »',
+    tool: 'Outil résident',
+    toolSub: 'installé sur chaque poste, règles par type de document',
+    stations: 'Postes de préparation',
+    station: 'Poste',
+    paper: 'Imprimante papier',
+    paperSub: 'bons d’envoi, factures',
+    thermal: 'Imprimante thermique',
+    thermalSub: 'étiquettes d’expédition',
+    order: 'Cmd',
+    ready: 'Chariot prêt : documents dans l’ordre des 6 commandes, cartons disposés',
+  },
+  en: {
+    before: 'Before',
+    beforeNote: 'each picker prints by hand, order by order',
+    manual: 'For every order',
+    manualSteps: ['Open the documents in the interface', 'Pick the right printer for each one', 'Collect, sort and file the sheets'],
+    after: 'After',
+    afterNote: 'one click in PrestaShop, everything prints automatically, in order',
+    scenario: 'PrestaShop scenario',
+    scenarioSub: 'takes the next 6 orders',
+    queue: 'Documents table',
+    queueSub: 'pending PDFs, “downloaded” flag',
+    tool: 'Resident tool',
+    toolSub: 'installed on every station, rules per document type',
+    stations: 'Picking stations',
+    station: 'Station',
+    paper: 'Paper printer',
+    paperSub: 'delivery slips, invoices',
+    thermal: 'Thermal printer',
+    thermalSub: 'shipping labels',
+    order: 'Ord',
+    ready: 'Cart ready: documents in the order of the 6 orders, boxes laid out',
+  },
+}[lang];
+
+const stations = [1, 2, 3];
+---
+
+<figure class="diagram" role="img" aria-label={label}>
+  <div class="lane">
+    <div class="head"><span class="tag">{T.before}</span><span class="note">{T.beforeNote}</span></div>
+    <div class="group muted">
+      <span class="glabel">{T.manual}</span>
+      <div class="row">
+        {T.manualSteps.map((s) => <div class="step weak">{s}</div>)}
+      </div>
+    </div>
+  </div>
+
+  <div class="lane">
+    <div class="head"><span class="tag accent">{T.after}</span><span class="note">{T.afterNote}</span></div>
+    <div class="flow">
+      <div class="step strong"><b>{T.scenario}</b><span>{T.scenarioSub}</span></div>
+      <span class="arrow" aria-hidden="true"></span>
+      <div class="step strong"><b>{T.queue}</b><span>{T.queueSub}</span></div>
+      <span class="arrow" aria-hidden="true"></span>
+      <div class="step strong"><b>{T.tool}</b><span>{T.toolSub}</span></div>
+      <span class="arrow" aria-hidden="true"></span>
+      <div class="group">
+        <span class="glabel">{T.stations}</span>
+        {
+          stations.map((n) => (
+            <div class="station">
+              <b>{T.station} {n}</b>
+              <div class="printer">
+                <span class="ptitle">{T.paper}</span>
+                <span class="sheets">{[1, 2, 3, 4, 5, 6].map((i) => <i>{i}</i>)}</span>
+                <span class="psub">{T.paperSub}</span>
+              </div>
+              <div class="printer thermal">
+                <span class="ptitle">{T.thermal}</span>
+                <span class="sheets">{[1, 2, 3, 4, 5, 6].map((i) => <i>{i}</i>)}</span>
+                <span class="psub">{T.thermalSub}</span>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <p class="ready">{T.ready}</p>
+  </div>
+</figure>
+
+<style>
+  .diagram {
+    margin: 0;
+    container-type: inline-size;
+    padding: clamp(16px, 3vw, 28px);
+    display: grid;
+    gap: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .note {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--subtle);
+  }
+
+  .tag.accent {
+    background: var(--accent-soft);
+    color: var(--accent-soft-ink);
+  }
+
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .step {
+    flex: 1 1 0;
+    min-width: 0;
+    display: grid;
+    gap: 4px;
+    padding: 12px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    font-size: 13.5px;
+    line-height: 1.35;
+    color: var(--muted);
+    background: var(--bg);
+    text-align: left;
+  }
+
+  .step b {
+    font-family: var(--display);
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--fg);
+  }
+
+  .step span {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .step.strong {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-soft-ink);
+  }
+
+  .step.strong b,
+  .step.strong span {
+    color: var(--accent-soft-ink);
+  }
+
+  .step.weak {
+    border-style: dashed;
+  }
+
+  .group {
+    flex: 3 1 0;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 10px;
+    border: 1px dashed var(--accent);
+    border-radius: 14px;
+  }
+
+  .group.muted {
+    display: block;
+    border-color: var(--line-strong);
+  }
+
+  .group.muted .row {
+    margin-top: 8px;
+  }
+
+  .glabel {
+    grid-column: 1 / -1;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+  }
+
+  .group.muted .glabel {
+    color: var(--subtle);
+  }
+
+  .station {
+    display: grid;
+    gap: 6px;
+    padding: 8px;
+    background: var(--bg);
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    min-width: 0;
+  }
+
+  .station > b {
+    font-family: var(--display);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--fg);
+  }
+
+  .printer {
+    display: grid;
+    gap: 3px;
+    padding: 6px 8px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--accent-soft-ink);
+  }
+
+  .printer.thermal {
+    border-style: dashed;
+  }
+
+  .ptitle {
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .psub {
+    font-size: 10.5px;
+    opacity: 0.85;
+  }
+
+  .sheets {
+    display: flex;
+    gap: 2px;
+  }
+
+  .sheets i {
+    flex: 1 1 0;
+    min-width: 0;
+    font-style: normal;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    text-align: center;
+    padding: 1px 0;
+    background: var(--bg);
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    color: var(--accent-soft-ink);
+  }
+
+  .ready {
+    margin: 12px 0 0;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--subtle);
+  }
+
+  .arrow {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-top: 2px solid var(--subtle);
+    border-right: 2px solid var(--subtle);
+    transform: rotate(45deg);
+    margin: 0 4px 0 -4px;
+  }
+
+  @container (max-width: 760px) {
+    .row,
+    .group {
+      grid-template-columns: 1fr;
+    }
+
+    .flow {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .arrow {
+      align-self: center;
+      transform: rotate(135deg);
+      margin: -2px 0 2px;
+    }
+  }
+</style>
