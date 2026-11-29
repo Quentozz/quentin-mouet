@@ -4,6 +4,10 @@ export type Lang = 'fr' | 'en';
 const CAREER_START_YEAR = 2016;
 const YEARS = new Date().getFullYear() - CAREER_START_YEAR;
 
+// Age: computed at build time from the birth date (08/11/1995), refreshed on each deploy.
+const now = new Date();
+const AGE = now.getFullYear() - 1995 - (now < new Date(now.getFullYear(), 10, 8) ? 1 : 0);
+
 export interface Education {
   school: string;
   program: string;
@@ -38,7 +42,7 @@ export interface SiteContent {
     statement: string;
     cta: string;
     ctaCv: string;
-    card: { exp: string; expValue: string; loc: string; locValue: string; locSub: string };
+    card: { name: string; role: string; age: string; exp: string; expValue: string; loc: string; locValue: string; locSub: string };
     stackGroups: { label: string; items: string[] }[];
   };
   cases: {
@@ -96,7 +100,7 @@ export const SITE: Record<Lang, SiteContent> = {
       statement: `Full-stack, ${YEARS} ans sur des SaaS à forte complexité métier. Autonome sur un sujet, à l’aise en équipe : on cadre, on décide, on livre, et on mesure l’effet ensemble.`,
       cta: 'Discutons de votre produit →',
       ctaCv: 'Télécharger le CV ↓',
-      card: { exp: 'Expérience', expValue: `${YEARS} ans`, loc: 'Basé à', locValue: 'Chambéry', locSub: 'Remote ou hybride' },
+      card: { name: 'Quentin Mouet', role: 'Ingénieur produit / logiciel full-stack – tech lead', age: `${AGE} ans`, exp: 'Expérience', expValue: `${YEARS} ans`, loc: 'Basé à', locValue: 'Chambéry', locSub: 'Remote ou hybride' },
       stackGroups: [
         { label: 'Front-end', items: ['React', 'TypeScript', 'Composants sur mesure & design systems'] },
         { label: 'Back-end', items: ['Node.js', 'GraphQL', 'Express', 'Python'] },
@@ -422,7 +426,7 @@ export const SITE: Record<Lang, SiteContent> = {
       statement: `Full-stack, ${YEARS} years on SaaS products with deep domain complexity. Autonomous on my own, at ease in a team: we frame, decide, ship, and measure the effect together.`,
       cta: 'Let’s talk about your product →',
       ctaCv: 'Download the résumé ↓',
-      card: { exp: 'Experience', expValue: `${YEARS} years`, loc: 'Based in', locValue: 'Chambéry', locSub: 'Remote or hybrid' },
+      card: { name: 'Quentin Mouet', role: 'Product / full-stack software engineer – tech lead', age: `${AGE} years old`, exp: 'Experience', expValue: `${YEARS} years`, loc: 'Based in', locValue: 'Chambéry', locSub: 'Remote or hybrid' },
       stackGroups: [
         { label: 'Front-end', items: ['React', 'TypeScript', 'Custom components & design systems'] },
         { label: 'Back-end', items: ['Node.js', 'GraphQL', 'Express', 'Python'] },

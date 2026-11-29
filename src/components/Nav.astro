@@ -20,7 +20,7 @@ const links = [
 
 <header class="nav-shell">
   <nav class="card nav" aria-label="Navigation">
-    <a href={base} class="brand"><img class="logo" src="/avatar.png" alt="" width="44" height="44" />Quentin Mouet</a>
+    <a href={base} class="brand"><img class="logo" src="/portrait.webp" alt="" width="44" height="44" />Quentin Mouet</a>
     <div class="links">
       {links.map((l) => <a href={l.href}>{l.label}</a>)}
       <a href={altHref} hreflang={other} lang={other} class="lang" aria-label={other === 'en' ? 'English version' : 'Version française'}>
@@ -82,12 +82,9 @@ const links = [
   .logo {
     width: 44px;
     height: 44px;
-    object-fit: contain;
-  }
-
-  /* The cat is mostly black: give it a light outline on the dark theme so the silhouette stays readable. */
-  :global(:root[data-theme='dark']) .logo {
-    filter: drop-shadow(0 0 1.5px rgb(230 238 232 / 90%));
+    border-radius: 50%;
+    background: var(--accent-soft);
+    border: 2px solid var(--line-strong);
   }
 
   .theme-toggle {
