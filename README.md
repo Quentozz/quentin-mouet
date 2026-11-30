@@ -1,43 +1,39 @@
-# Astro Starter Kit: Minimal
+# quentin-mouet.dev
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Portfolio bilingue (FR/EN) d'ingénieur produit full-stack : études de cas, parcours, méthode, FAQ, contact. Site statique Astro, hébergé sur Cloudflare Pages.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Démarrage
 
-## 🚀 Project Structure
+Node >= 22.12 requis.
 
-Inside of your Astro project, you'll see the following folders and files:
+| Commande | Action |
+| :-- | :-- |
+| `npm install` | Installe les dépendances |
+| `npm run dev` | Serveur de dev sur `localhost:4321` |
+| `npm run build` | Build statique dans `dist/` (génère aussi le sitemap) |
+| `npm run preview` | Sert le build en local |
+| `npm run deploy` | Build + envoi de `dist/` sur Cloudflare Pages (`wrangler login` une fois) |
+| `npm run og` | Régénère les images Open Graph (`public/og-{fr,en}.png`) |
+| `npm run screenshots` | Captures des projets perso pour les études de cas |
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Variables d'environnement
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Fichier `.env` local, non commité :
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- `PUBLIC_FORMSPREE_FORM_ID` : formulaire de contact (requis au build).
+- `ALLOW_INDEXING=true` : autorise l'indexation. Par défaut le site est en `noindex` et `robots.txt` en `Disallow: /`.
+- `SITE_URL` : surcharge l'URL de production (`https://quentin-mouet.dev`).
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Déploiement
 
-## 🧞 Commands
+`npm run deploy` publie sur le projet Pages `quentin-mouet`. La branche Git courante décide de l'environnement : `master` = production, toute autre branche (ex. `develop`) = aperçu.
 
-All commands are run from the root of the project, from a terminal:
+## Structure
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+- `src/pages/` : accueil `[lang]/index.astro`, études de cas `fr/projets/` et `en/work/`, 404.
+- `src/content/cases/<lang>/` : une étude de cas par fichier Markdown (tout est dans le frontmatter).
+- `src/data/site.ts` : textes du site (FR/EN), liens, fichiers CV.
+- `src/layouts/Layout.astro` : SEO centralisé (canonical, hreflang, Open Graph, JSON-LD).
+- `cv/` : génération des CV PDF (`node cv/build.mjs`), servis depuis `public/assets/`.
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Détails d'architecture et lignes éditoriales dans `CLAUDE.md`.

@@ -218,6 +218,38 @@ const description = plain(d.summary.startsWith('[') ? `${d.problem} ${d.decision
     </article>
   </main>
   <Footer lang={lang} />
+  <script>
+    const AUTO_MS = 5000;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+      const track = root.querySelector<HTMLElement>('.track')!;
+      const slides = track.children.length;
+      if (slides < 2) return;
+      const go = (dir: number) => {
+        const w = track.clientWidth;
+        const i = Math.round(track.scrollLeft / w);
+        const next = (i + dir + slides) % slides;
+        track.scrollTo({ left: next * w, behavior: reduced ? 'auto' : 'smooth' });
+      };
+      let timer: number | undefined;
+      const stop = () => window.clearInterval(timer);
+      const start = () => {
+        stop();
+        if (!reduced) timer = window.setInterval(() => go(1), AUTO_MS);
+      };
+      root.querySelectorAll<HTMLButtonElement>('.nav').forEach((b) =>
+        b.addEventListener('click', () => {
+          go(Number(b.dataset.dir));
+          start();
+        }),
+      );
+      root.addEventListener('mouseenter', stop);
+      root.addEventListener('mouseleave', start);
+      root.addEventListener('focusin', stop);
+      root.addEventListener('focusout', start);
+      start();
+    });
+  </script>
 </Layout>
 
 <style>
@@ -628,36 +660,3 @@ const description = plain(d.summary.startsWith('[') ? `${d.problem} ${d.decision
     color: var(--cta-btn-ink);
   }
 </style>
-
-<script>
-  const AUTO_MS = 5000;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
-    const track = root.querySelector<HTMLElement>('.track')!;
-    const slides = track.children.length;
-    if (slides < 2) return;
-    const go = (dir: number) => {
-      const w = track.clientWidth;
-      const i = Math.round(track.scrollLeft / w);
-      const next = (i + dir + slides) % slides;
-      track.scrollTo({ left: next * w, behavior: reduced ? 'auto' : 'smooth' });
-    };
-    let timer: number | undefined;
-    const stop = () => window.clearInterval(timer);
-    const start = () => {
-      stop();
-      if (!reduced) timer = window.setInterval(() => go(1), AUTO_MS);
-    };
-    root.querySelectorAll<HTMLButtonElement>('.nav').forEach((b) =>
-      b.addEventListener('click', () => {
-        go(Number(b.dataset.dir));
-        start();
-      }),
-    );
-    root.addEventListener('mouseenter', stop);
-    root.addEventListener('mouseleave', start);
-    root.addEventListener('focusin', stop);
-    root.addEventListener('focusout', start);
-    start();
-  });
-</script>

@@ -22,7 +22,7 @@ const h = t.hero;
       <CvDownload lang={lang} label={h.ctaCv} />
     </div>
   </div>
-  <div data-reveal class="card profile" aria-label={h.cardLabel}>
+  <div data-reveal class="card profile" role="group" aria-label={h.cardLabel}>
     <div class="chrome"><span class="eyebrow">{lang === 'fr' ? 'profil.json' : 'profile.json'}</span><span class="lights"><i></i><i></i><i></i></span></div>
     <div class="identity">
       <img src="/portrait.webp" alt={h.card.name} width="84" height="84" />
