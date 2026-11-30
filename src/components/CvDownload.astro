@@ -1,0 +1,104 @@
+---
+import { SITE, CV_FILES, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  label: string;
+}
+
+const { lang, label } = Astro.props;
+const files = CV_FILES[lang];
+const t = SITE[lang].cvFiles;
+---
+
+<div class="cv-dl">
+  <a class="btn main" href={files.one} download>{label}</a>
+  <button type="button" class="btn toggle" aria-label={t.more} aria-haspopup="true" aria-expanded="false">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+  </button>
+  <div class="menu" hidden>
+    <a href={files.one} download>{t.one}</a>
+    <a href={files.two} download>{t.two}</a>
+  </div>
+</div>
+
+<script>
+  const groups = () => document.querySelectorAll<HTMLElement>('.cv-dl');
+  const setOpen = (group: HTMLElement, open: boolean) => {
+    group.querySelector<HTMLElement>('.menu')!.hidden = !open;
+    group.querySelector<HTMLElement>('.toggle')!.setAttribute('aria-expanded', String(open));
+  };
+  document.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement | null;
+    const toggle = target?.closest<HTMLElement>('.cv-dl .toggle');
+    groups().forEach((g) => {
+      if (toggle && g.contains(toggle)) setOpen(g, toggle.getAttribute('aria-expanded') !== 'true');
+      else setOpen(g, false);
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') groups().forEach((g) => setOpen(g, false));
+  });
+</script>
+
+<style>
+  .cv-dl {
+    position: relative;
+    z-index: 20;
+    display: inline-flex;
+    align-items: stretch;
+  }
+
+  .main {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .toggle {
+    justify-content: center;
+    padding: 0 12px;
+    margin-left: -1px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    cursor: pointer;
+    font: inherit;
+  }
+
+  .toggle svg {
+    transition: transform 0.15s;
+  }
+
+  .toggle[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+
+  .menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    min-width: 220px;
+    padding: 6px;
+    display: grid;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px var(--shadow);
+  }
+
+  .menu[hidden] {
+    display: none;
+  }
+
+  .menu a {
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    color: var(--fg);
+    white-space: nowrap;
+  }
+
+  .menu a:hover {
+    background: var(--accent-soft);
+    color: var(--accent-soft-ink);
+  }
+</style>

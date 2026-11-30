@@ -34,6 +34,7 @@ export interface Experience {
 
 export interface SiteContent {
   meta: { title: string; description: string; homeLabel: string };
+  cvFiles: { one: string; two: string; more: string };
   nav: { cases: string; method: string; faq: string; resume: string; contact: string; cv: string; toDark: string; toLight: string };
   hero: {
     cardLabel: string;
@@ -93,6 +94,7 @@ export const SITE: Record<Lang, SiteContent> = {
         `Ingénieur produit full-stack (React, TypeScript, Node.js), ${YEARS} ans sur des SaaS à forte complexité métier. Études de cas. Chambéry, remote ou hybride.`,
       homeLabel: 'Accueil',
     },
+    cvFiles: { one: 'CV, 1 page', two: 'CV détaillé, 2 pages', more: 'Autres versions du CV' },
     nav: { cases: 'Études de cas', method: 'Méthodologie', faq: 'FAQ', resume: 'Parcours', contact: 'Me contacter', cv: 'CV ↓', toDark: 'Passer en thème sombre', toLight: 'Passer en thème clair' },
     hero: {
       cardLabel: 'Profil',
@@ -398,6 +400,7 @@ export const SITE: Record<Lang, SiteContent> = {
         `Full-stack product engineer (React, TypeScript, Node.js), ${YEARS} years on SaaS with deep domain complexity. Case studies. Chambéry, remote or hybrid.`,
       homeLabel: 'Home',
     },
+    cvFiles: { one: 'CV, 1 page', two: 'Detailed CV, 2 pages', more: 'Other CV versions' },
     nav: { cases: 'Case studies', method: 'Methodology', faq: 'FAQ', resume: 'Experience', contact: 'Contact me', cv: 'CV ↓', toDark: 'Switch to dark theme', toLight: 'Switch to light theme' },
     hero: {
       cardLabel: 'Profile',
@@ -702,6 +705,12 @@ export const SOCIAL = {
   github: 'https://github.com/Quentozz',
   linkedin: 'https://www.linkedin.com/in/quentin-mouet/',
   email: 'quentin.mouet@gmail.com',
+};
+
+// CV PDFs served from public/assets: one page by default, a detailed two-page version, per language.
+export const CV_FILES: Record<Lang, { one: string; two: string }> = {
+  fr: { one: '/assets/CV-Quentin-Mouet-FR.pdf', two: '/assets/CV-Quentin-Mouet-FR-2p.pdf' },
+  en: { one: '/assets/CV-Quentin-Mouet-EN.pdf', two: '/assets/CV-Quentin-Mouet-EN-2p.pdf' },
 };
 
 export const CASES_PATH: Record<Lang, string> = { fr: 'projets', en: 'work' };

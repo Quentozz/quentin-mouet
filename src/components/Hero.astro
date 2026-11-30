@@ -1,6 +1,7 @@
 ---
 import { SITE, type Lang } from '../data/site';
 import { inline } from '../data/inline';
+import CvDownload from './CvDownload.astro';
 
 interface Props {
   lang: Lang;
@@ -18,7 +19,7 @@ const h = t.hero;
     <p data-reveal class="lead" set:html={inline(h.statement)} />
     <div data-reveal class="actions">
       <a class="btn primary" href="#contact">{h.cta}</a>
-      <a class="btn" href="/assets/CV-Quentin-Mouet.pdf" download>{h.ctaCv}</a>
+      <CvDownload lang={lang} label={h.ctaCv} />
     </div>
   </div>
   <div data-reveal class="card profile" aria-label={h.cardLabel}>
@@ -95,6 +96,8 @@ const h = t.hero;
   }
 
   .actions {
+    position: relative;
+    z-index: 5;
     display: flex;
     flex-wrap: wrap;
     gap: 12px;

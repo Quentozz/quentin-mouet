@@ -1,6 +1,7 @@
 ---
 import { SITE, type Lang } from '../data/site';
 import { inline } from '../data/inline';
+import CvDownload from './CvDownload.astro';
 
 interface Props {
   lang: Lang;
@@ -16,7 +17,7 @@ const t = SITE[lang].resume;
       <div class="eyebrow">{t.eyebrow}</div>
       <h2 class="h2">{t.title}</h2>
     </div>
-    <a class="btn" href="/assets/CV-Quentin-Mouet.pdf" download>{t.download}</a>
+    <CvDownload lang={lang} label={t.download} />
   </div>
   <ul class="list">
     {
