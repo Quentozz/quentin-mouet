@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import { SITE, CASES_PATH, type Lang } from '../data/site';
+import { inline } from '../data/inline';
 import PipelineDiagram from './PipelineDiagram.astro';
 import GraphqlDiagram from './GraphqlDiagram.astro';
 import MonorepoDiagram from './MonorepoDiagram.astro';
@@ -93,7 +94,7 @@ const counts = {
             <span class="eyebrow">{d.kind}</span>
             <h3>{d.title}</h3>
             <dl>
-              <div><dt>{t.cases.problem}</dt><dd>{d.problem}</dd></div>
+              <div><dt>{t.cases.problem}</dt><dd set:html={inline(d.problem)} /></div>
             </dl>
             <div class="chips">{d.stack.map((s) => <span class="tag">{s}</span>)}</div>
             <span class="read">{t.cases.read}</span>

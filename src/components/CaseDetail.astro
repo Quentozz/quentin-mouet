@@ -16,6 +16,7 @@ import IaWorkflowDiagram from './IaWorkflowDiagram.astro';
 import SiteArchitectureDiagram from './SiteArchitectureDiagram.astro';
 import { Image } from 'astro:assets';
 import { SITE, CASES_PATH, type Lang } from '../data/site';
+import { inline, plain } from '../data/inline';
 
 interface Props {
   lang: Lang;
@@ -35,7 +36,7 @@ const articleLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: d.title,
-  description: d.summary,
+  description: plain(d.summary),
   inLanguage: lang,
   author: { '@id': new URL('/#person', Astro.site).toString() },
   mainEntityOfPage: new URL(path, Astro.site).toString(),
@@ -57,7 +58,7 @@ const related = (
 ).filter((r) => r.entry);
 let n = 0;
 const num = () => String(++n).padStart(2, '0');
-const description = d.summary.startsWith('[') ? `${d.problem} ${d.decision}` : d.summary;
+const description = plain(d.summary.startsWith('[') ? `${d.problem} ${d.decision}` : d.summary);
 ---
 
 <Layout lang={lang} title={pageTitle} description={description} path={path} altPath={altPath} ogType="article" jsonLd={[articleLd, crumbsLd]}>
@@ -69,7 +70,7 @@ const description = d.summary.startsWith('[') ? `${d.problem} ${d.decision}` : d
         <span class="tag kind">{d.kind} · {d.period}</span>
         <h1>{d.title}</h1>
         {d.hook && <p class="hook">{d.hook}</p>}
-        <p class="summary">{d.summary}</p>
+        <p class="summary" set:html={inline(d.summary)} />
       </header>
 
       <div class="container shotwrap">
@@ -142,14 +143,14 @@ const description = d.summary.startsWith('[') ? `${d.problem} ${d.decision}` : d
           <section>
             <div class="eyebrow">{num()} / {problemTitle.toLowerCase()}</div>
             <h2>{problemTitle}</h2>
-            <p>{d.problem}</p>
+            <p set:html={inline(d.problem)} />
           </section>
           {
             d.constraints?.length ? (
               <section>
                 <div class="eyebrow">{num()} / {(d.constraintsLabel ?? L.constraints).toLowerCase()}</div>
                 <h2>{d.constraintsLabel ?? L.constraints}</h2>
-                <ul>{d.constraints.map((c) => <li>{c}</li>)}</ul>
+                <ul>{d.constraints.map((c) => <li set:html={inline(c)} />)}</ul>
               </section>
             ) : null
           }
@@ -161,8 +162,8 @@ const description = d.summary.startsWith('[') ? `${d.problem} ${d.decision}` : d
                 d.decisions.map((x) => (
                   <div class="card dec">
                     <h3>{x.choice}</h3>
-                    <p>{x.detail}</p>
-                    {x.rejected && <p class="rej">{L.rejected} {x.rejected}</p>}
+                    <p set:html={inline(x.detail)} />
+                    {x.rejected && <p class="rej" set:html={`${inline(L.rejected)} ${inline(x.rejected)}`} />}
                   </div>
                 ))
               }
@@ -171,7 +172,7 @@ const description = d.summary.startsWith('[') ? `${d.problem} ${d.decision}` : d
           <section>
             <div class="eyebrow">{num()} / {L.results.toLowerCase()}</div>
             <h2>{L.results}</h2>
-            {d.result && <p class="res">{d.result}</p>}
+            {d.result && <p class="res" set:html={inline(d.result)} />}
             {
               d.results?.length ? (
                 <div class="metrics">
@@ -185,7 +186,7 @@ const description = d.summary.startsWith('[') ? `${d.problem} ${d.decision}` : d
               <section>
                 <div class="eyebrow">{num()} / {L.retro.toLowerCase()}</div>
                 <h2>{L.retro}</h2>
-                {d.retro.split('\n\n').map((para) => <p>{para}</p>)}
+                {d.retro.split('\n\n').map((para) => <p set:html={inline(para)} />)}
               </section>
             ) : null
           }

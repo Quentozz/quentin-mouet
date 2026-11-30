@@ -1,5 +1,6 @@
 ---
 import { SITE, type Lang } from '../data/site';
+import { inline } from '../data/inline';
 
 interface Props {
   lang: Lang;
@@ -14,14 +15,14 @@ const h = t.hero;
   <div class="text">
     <span data-reveal class="tag status"><span class="dot"></span>{h.status}</span>
     <h1 data-reveal>{h.line1}<br /><span class="accent">{h.line2}</span></h1>
-    <p data-reveal class="lead">{h.statement}</p>
+    <p data-reveal class="lead" set:html={inline(h.statement)} />
     <div data-reveal class="actions">
       <a class="btn primary" href="#contact">{h.cta}</a>
       <a class="btn" href="/assets/CV-Quentin-Mouet.pdf" download>{h.ctaCv}</a>
     </div>
   </div>
   <div data-reveal class="card profile" aria-label={h.cardLabel}>
-    <div class="chrome"><span class="eyebrow">profil.json</span><span class="lights"><i></i><i></i><i></i></span></div>
+    <div class="chrome"><span class="eyebrow">{lang === 'fr' ? 'profil.json' : 'profile.json'}</span><span class="lights"><i></i><i></i><i></i></span></div>
     <div class="identity">
       <img src="/portrait.webp" alt={h.card.name} width="84" height="84" />
       <div>

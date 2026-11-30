@@ -1,5 +1,6 @@
 ---
 import { SITE, type Lang } from '../data/site';
+import { inline } from '../data/inline';
 
 interface Props {
   lang: Lang;
@@ -22,7 +23,7 @@ const closing = t.quote[1].split(/\*(.+?)\*/);
           <li data-reveal>
             <div class="n">{String(i + 1).padStart(2, '0')}</div>
             <h3>{s.title}</h3>
-            <p>{s.body}</p>
+            <p set:html={inline(s.body)} />
           </li>
         ))
       }
@@ -111,6 +112,10 @@ const closing = t.quote[1].split(/\*(.+?)\*/);
   .closing {
     color: #c3d1c6;
     margin-top: 56px;
+  }
+
+  .steps :global(strong) {
+    color: #fff;
   }
 
   .closing u {

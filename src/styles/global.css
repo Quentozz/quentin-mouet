@@ -210,3 +210,9 @@ a:hover {
     padding: 0 20px;
   }
 }
+
+/* Inline emphasis (**word** in content): a touch heavier and full-contrast inside muted text. */
+strong {
+  font-weight: 600;
+  color: var(--fg);
+}

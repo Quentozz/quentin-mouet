@@ -1,5 +1,6 @@
 ---
 import { SITE, type Lang } from '../data/site';
+import { inline } from '../data/inline';
 
 interface Props {
   lang: Lang;
@@ -44,7 +45,7 @@ const columns = [groups.slice(0, split), groups.slice(split)];
               {g.items.map((it) => (
                 <details>
                   <summary>{it.q}</summary>
-                  <p>{it.a}</p>
+                  <p set:html={inline(it.a)} />
                   {it.link && <a class="more" href={it.link.href}>{it.link.label}</a>}
                 </details>
               ))}

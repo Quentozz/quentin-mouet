@@ -1,5 +1,6 @@
 ---
 import { SITE, type Lang } from '../data/site';
+import { inline } from '../data/inline';
 
 interface Props {
   lang: Lang;
@@ -49,7 +50,7 @@ const t = SITE[lang].resume;
               <span class="kind">{x.type}</span>
               <span class="project">{x.project}</span>
             </div>
-            <div class="tasks">{x.tasks.map((task) => <p>{task}</p>)}</div>
+            <div class="tasks">{x.tasks.map((task) => <p set:html={inline(task)} />)}</div>
             <div class="stack">
               {x.stack.map((s) => <span class="tag">{s}</span>)}
               {x.methods?.map((m) => <span class="tag method">{m}</span>)}
@@ -90,7 +91,7 @@ const t = SITE[lang].resume;
               e.activities.map((a) => (
                 <div class="activity">
                   <div class="activity-title">{a.title}</div>
-                  <div class="tasks">{a.tasks.map((task) => <p>{task}</p>)}</div>
+                  <div class="tasks">{a.tasks.map((task) => <p set:html={inline(task)} />)}</div>
                 </div>
               ))
             }
