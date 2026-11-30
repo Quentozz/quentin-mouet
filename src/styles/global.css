@@ -177,6 +177,10 @@ a:hover {
   transform: translateY(22px);
 }
 
+[data-paged] [hidden] {
+  display: none !important;
+}
+
 [data-reveal][data-shown='1'] {
   opacity: 1;
   transform: none;
@@ -205,4 +209,10 @@ a:hover {
   .container {
     padding: 0 20px;
   }
+}
+
+/* Inline emphasis (**word** in content): a touch heavier and full-contrast inside muted text. */
+strong {
+  font-weight: 600;
+  color: var(--fg);
 }

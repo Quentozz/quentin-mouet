@@ -1,5 +1,7 @@
 ---
 import { SITE, type Lang } from '../data/site';
+import { inline } from '../data/inline';
+import CvDownload from './CvDownload.astro';
 
 interface Props {
   lang: Lang;
@@ -14,21 +16,34 @@ const h = t.hero;
   <div class="text">
     <span data-reveal class="tag status"><span class="dot"></span>{h.status}</span>
     <h1 data-reveal>{h.line1}<br /><span class="accent">{h.line2}</span></h1>
-    <p data-reveal class="lead">{h.statement}</p>
+    <p data-reveal class="lead" set:html={inline(h.statement)} />
     <div data-reveal class="actions">
       <a class="btn primary" href="#contact">{h.cta}</a>
-      <a class="btn" href="#cas">{h.ctaCases}</a>
-      <a class="btn" href="/assets/CV-Quentin-Mouet.pdf" download>{h.cv}</a>
+      <CvDownload lang={lang} label={h.ctaCv} />
     </div>
   </div>
-  <div data-reveal class="card profile" aria-label="Profil">
-    <div class="chrome"><span class="eyebrow">profil.json</span><span class="lights"><i></i><i></i><i></i></span></div>
+  <div data-reveal class="card profile" role="group" aria-label={h.cardLabel}>
+    <div class="chrome"><span class="eyebrow">{lang === 'fr' ? 'profil.json' : 'profile.json'}</span><span class="lights"><i></i><i></i><i></i></span></div>
+    <div class="identity">
+      <img src="/portrait.webp" alt={h.card.name} width="84" height="84" />
+      <div>
+        <div class="name">{h.card.name}</div>
+        <div class="role">{h.card.role}</div>
+        <div class="age">{h.card.age}</div>
+      </div>
+    </div>
     <div class="tiles">
       <div class="tile"><div class="k">{h.card.exp}</div><div class="v">{h.card.expValue}</div></div>
-      <div class="tile"><div class="k">{h.card.teams}</div><div class="v">{h.card.teamsValue}</div></div>
-      <div class="tile wide">
-        <div class="k">{h.card.stack}</div>
-        <div class="chips">{h.stack.map((s) => <span class="tag">{s}</span>)}</div>
+      <div class="tile"><div class="k">{h.card.loc}</div><div class="v">{h.card.locValue}</div><div class="sub">{h.card.locSub}</div></div>
+      <div class="tile wide groups">
+        {
+          h.stackGroups.map((g) => (
+            <div class="group">
+              <div class="k">{g.label}</div>
+              <div class="chips">{g.items.map((s) => <span class="tag">{s}</span>)}</div>
+            </div>
+          ))
+        }
       </div>
     </div>
   </div>
@@ -81,6 +96,8 @@ const h = t.hero;
   }
 
   .actions {
+    position: relative;
+    z-index: 5;
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
@@ -121,6 +138,44 @@ const h = t.hero;
     background: #28c840;
   }
 
+  .identity {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 4px 2px 8px;
+  }
+
+  .identity img {
+    flex: none;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    border: 2px solid var(--line-strong);
+  }
+
+  .name {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+  }
+
+  .role {
+    margin-top: 2px;
+    font-size: 15px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+
+  .age {
+    margin-top: 6px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+  }
+
   .tiles {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -130,7 +185,7 @@ const h = t.hero;
   .tile {
     background: var(--bg);
     border-radius: 12px;
-    padding: 18px;
+    padding: 16px 18px;
   }
 
   .tile.wide {
@@ -149,9 +204,24 @@ const h = t.hero;
 
   .v {
     font-family: var(--display);
-    font-size: 34px;
+    font-size: 30px;
     font-weight: 700;
     letter-spacing: -0.03em;
+  }
+
+  .sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .groups {
+    display: grid;
+    gap: 14px;
+  }
+
+  .group .k {
+    margin-bottom: 6px;
   }
 
   .chips {

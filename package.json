@@ -1,5 +1,5 @@
 {
-  "name": "quentin-mouet-portfolio",
+  "name": "quentin-mouet.dev",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -9,8 +9,10 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "astro build && npx wrangler pages deploy dist --project-name=quentin-mouet --branch=main",
-    "astro": "astro"
+    "deploy": "astro build && npx wrangler pages deploy dist --project-name=quentin-mouet",
+    "astro": "astro",
+    "og": "node scripts/og-image.mjs",
+    "screenshots": "node scripts/screenshots/capture.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
@@ -18,5 +20,11 @@
     "@fontsource/inter-tight": "^5.3.0",
     "@fontsource/jetbrains-mono": "^5.3.0",
     "astro": "^7.1.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "playwright": "^1.65.1",
+    "sharp": "^0.35.5",
+    "typescript": "^6.0.3"
   }
 }

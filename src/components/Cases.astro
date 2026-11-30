@@ -1,6 +1,19 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import { SITE, CASES_PATH, type Lang } from '../data/site';
+import { inline } from '../data/inline';
+import PipelineDiagram from './PipelineDiagram.astro';
+import GraphqlDiagram from './GraphqlDiagram.astro';
+import MonorepoDiagram from './MonorepoDiagram.astro';
+import RolesDiagram from './RolesDiagram.astro';
+import BillingDiagram from './BillingDiagram.astro';
+import PrintingDiagram from './PrintingDiagram.astro';
+import GitFlowDiagram from './GitFlowDiagram.astro';
+import WebStandardsDiagram from './WebStandardsDiagram.astro';
+import ZwiftBridgeDiagram from './ZwiftBridgeDiagram.astro';
+import IaWorkflowDiagram from './IaWorkflowDiagram.astro';
+import SiteArchitectureDiagram from './SiteArchitectureDiagram.astro';
 
 interface Props {
   lang: Lang;
@@ -11,12 +24,38 @@ const t = SITE[lang];
 const entries = (await getCollection('cases'))
   .filter((e) => e.id.startsWith(`${lang}/`))
   .sort((a, b) => a.data.order - b.data.order);
+
+// Shown at first (all of them stay in the DOM), then revealed by each click on "show more".
+const PAGE_SIZE_DESKTOP = 6;
+const PAGE_SIZE_MOBILE = 3;
+
+const counts = {
+  all: entries.length,
+  pro: entries.filter((e) => e.data.category.includes('pro')).length,
+  perso: entries.filter((e) => e.data.category.includes('perso')).length,
+};
 ---
 
-<section id="cas" class="container cases">
+<section id="cas" class="container cases" data-paged data-size-mobile={PAGE_SIZE_MOBILE} data-size-desktop={PAGE_SIZE_DESKTOP}>
   <div class="head">
     <div class="eyebrow">{t.cases.eyebrow}</div>
     <h2 class="h2">{t.cases.title}</h2>
+    <div class="intro">
+      <p>{t.cases.intro.lead}</p>
+      <ul>
+        <li><strong>{t.cases.intro.pro.label}</strong> — {t.cases.intro.pro.text}</li>
+        <li><strong>{t.cases.intro.perso.label}</strong> — {t.cases.intro.perso.text}</li>
+      </ul>
+    </div>
+    <div class="filters" role="group" aria-label={t.cases.filterLabel} hidden>
+      {
+        (['all', 'pro', 'perso'] as const).map((f) => (
+          <button type="button" class="filter" data-filter={f} aria-pressed={f === 'all' ? 'true' : 'false'}>
+            {t.cases.filters[f]}{f !== 'all' && <span class="count">{counts[f]}</span>}
+          </button>
+        ))
+      }
+    </div>
   </div>
   <div class="grid">
     {
@@ -24,14 +63,38 @@ const entries = (await getCollection('cases'))
         const d = e.data;
         const href = `/${lang}/${CASES_PATH[lang]}/${e.id.split('/')[1]}/`;
         return (
-          <a data-reveal class="card item" href={href}>
-            <div class="shot" role="img" aria-label={d.shot}>{d.shot}</div>
+          <a data-reveal data-page-item data-category={d.category.join(' ')} class="card item" href={href}>
+            <div class="thumb" aria-hidden="true">
+              {
+                d.images?.length && d.imagesLayout === 'desktop' ? (
+                  <Image src={d.images[0].src} alt="" widths={[360, 640]} sizes="(max-width: 700px) 90vw, 400px" format="webp" quality={80} class="cover" />
+                ) : d.images?.length ? (
+                  <div class="phones">
+                    {d.images.slice(0, 3).map((img) => (
+                      <Image src={img.src} alt="" widths={[160, 320]} sizes="130px" format="webp" quality={80} />
+                    ))}
+                  </div>
+                ) : d.diagram ? (
+                  <div class="scaled" data-scaled>
+                    {d.diagram === 'pipeline' && <PipelineDiagram lang={lang} label="" />}
+                    {d.diagram === 'graphql-architecture' && <GraphqlDiagram lang={lang} label="" />}
+                    {d.diagram === 'monorepo-layers' && <MonorepoDiagram lang={lang} label="" />}
+                    {d.diagram === 'roles-model' && <RolesDiagram lang={lang} label="" />}
+                    {d.diagram === 'billing-backoffice' && <BillingDiagram lang={lang} label="" />}
+                    {d.diagram === 'printing-flow' && <PrintingDiagram lang={lang} label="" />}
+                    {d.diagram === 'git-workflow' && <GitFlowDiagram lang={lang} label="" />}
+                    {d.diagram === 'web-standards' && <WebStandardsDiagram lang={lang} label="" />}
+                    {d.diagram === 'zwift-bridge' && <ZwiftBridgeDiagram lang={lang} label="" />}
+                    {d.diagram === 'ia-workflow' && <IaWorkflowDiagram lang={lang} label="" />}
+                    {d.diagram === 'site-architecture' && <SiteArchitectureDiagram lang={lang} label="" />}
+                  </div>
+                ) : null
+              }
+            </div>
             <span class="eyebrow">{d.kind}</span>
             <h3>{d.title}</h3>
             <dl>
-              <div><dt>{t.cases.problem}</dt><dd>{d.problem}</dd></div>
-              <div><dt>{t.cases.decision}</dt><dd>{d.decision}</dd></div>
-              <div><dt>{t.cases.result}</dt><dd>{d.result}</dd></div>
+              <div><dt>{t.cases.problem}</dt><dd set:html={inline(d.problem)} /></div>
             </dl>
             <div class="chips">{d.stack.map((s) => <span class="tag">{s}</span>)}</div>
             <span class="read">{t.cases.read}</span>
@@ -40,7 +103,25 @@ const entries = (await getCollection('cases'))
       })
     }
   </div>
+  <div class="more" hidden>
+    <button type="button" class="btn" data-more>{t.cases.more}</button>
+  </div>
 </section>
+
+<script>
+  import '../scripts/paged.ts';
+
+  // Diagram thumbnails: laid out at a fixed desktop width, then scaled down to the card width.
+  const BASE = 920;
+  document.querySelectorAll<HTMLElement>('[data-scaled]').forEach((el) => {
+    const box = el.parentElement!;
+    const fit = () => {
+      if (box.clientWidth) el.style.transform = `scale(${box.clientWidth / BASE})`;
+    };
+    new ResizeObserver(fit).observe(box);
+    fit();
+  });
+</script>
 
 <style>
   .cases {
@@ -55,10 +136,92 @@ const entries = (await getCollection('cases'))
     margin-bottom: 12px;
   }
 
+  .intro {
+    margin-top: 16px;
+    max-width: 62ch;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .intro p {
+    margin: 0 0 8px;
+    color: var(--fg);
+    font-weight: 500;
+  }
+
+  .intro ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  .intro strong {
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  .intro li + li {
+    margin-top: 6px;
+  }
+
+  .filters {
+    display: flex;
+    width: fit-content;
+    gap: 4px;
+    margin: 32px auto 0;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--bg);
+  }
+
+  .filters[hidden] {
+    display: none;
+  }
+
+  .filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+
+  .filter:hover {
+    color: var(--fg);
+  }
+
+  .filter[aria-pressed='true'] {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .count {
+    font-family: var(--mono);
+    font-size: 12px;
+    opacity: 0.75;
+  }
+
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
     gap: 20px;
+  }
+
+  .more {
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
   }
 
   .item {
@@ -78,18 +241,54 @@ const entries = (await getCollection('cases'))
     color: var(--fg);
   }
 
-  .shot {
+  .thumb {
+    position: relative;
     aspect-ratio: 16 / 10;
     border-radius: 12px;
+    overflow: hidden;
     background: linear-gradient(135deg, var(--accent-soft), var(--line));
+  }
+
+  .thumb :global(.cover) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+    display: block;
+  }
+
+  .phones {
+    height: 100%;
     display: flex;
-    align-items: center;
     justify-content: center;
-    text-align: center;
-    padding: 12px;
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--subtle);
+    gap: 12px;
+    padding: 16px 16px 0;
+  }
+
+  .phones :global(img) {
+    width: 30%;
+    max-width: 130px;
+    height: auto;
+    align-self: flex-start;
+    border: 1px solid var(--line-strong);
+    border-radius: 14px 14px 0 0;
+    box-shadow: 0 8px 20px var(--shadow);
+  }
+
+  .scaled {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 920px;
+    transform-origin: top left;
+    transform: scale(0.4);
+    pointer-events: none;
+  }
+
+  .scaled :global(.diagram) {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
   }
 
   h3 {

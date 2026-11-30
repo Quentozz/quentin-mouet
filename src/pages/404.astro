@@ -1,0 +1,124 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Static 404: the host serves this one file for every unknown URL, so the language
+// is picked on the client from the path (/en/… → English), French by default.
+const T = {
+  fr: {
+    eyebrow: 'Erreur 404',
+    title: 'Page introuvable',
+    text: 'Cette page n’existe pas ou plus.\nComme mon chat Oups, vous ne semblez pas être au bon endroit.',
+    cta: 'Retour à l’accueil',
+    href: '/fr/',
+    alt: 'Un chat noir et blanc surpris, dans un sac plastique',
+  },
+  en: {
+    eyebrow: 'Error 404',
+    title: 'Page not found',
+    text: 'This page doesn’t exist, or no longer does.\nLike my cat Oops, you don’t seem to be in the right place.',
+    cta: 'Back to home',
+    href: '/en/',
+    alt: 'A surprised black and white cat sitting in a plastic bag',
+  },
+};
+---
+
+<Layout lang="fr" title="404 · Quentin Mouet" description="Cette page n’existe pas ou plus." path="/404/" altPath="/404/" noindex>
+  <main class="notfound">
+    <div class="container">
+      <div class="panel">
+        <img src="/assets/cat-404.webp" width="900" height="590" alt={T.fr.alt} data-alt-fr={T.fr.alt} data-alt-en={T.en.alt} />
+        {
+          (['fr', 'en'] as const).map((l) => (
+            <div class="copy" data-lang={l} hidden={l === 'en'}>
+              <span class="eyebrow">{T[l].eyebrow}</span>
+              <h1>{T[l].title}</h1>
+              <p>{T[l].text}</p>
+              <a class="btn primary" href={T[l].href}>{T[l].cta}</a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </main>
+
+  <script is:inline>
+    if (location.pathname.indexOf('/en') === 0) {
+      document.documentElement.lang = 'en';
+      document.querySelectorAll('[data-lang]').forEach(function (el) {
+        el.hidden = el.getAttribute('data-lang') !== 'en';
+      });
+      var img = document.querySelector('.panel img');
+      img.alt = img.getAttribute('data-alt-en');
+    }
+  </script>
+</Layout>
+
+<style>
+  .notfound {
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    padding-block: 48px;
+  }
+
+  .panel {
+    display: grid;
+    justify-items: center;
+    gap: 28px;
+    max-width: 640px;
+    margin-inline: auto;
+    padding: clamp(24px, 5vw, 48px);
+    background: var(--accent-soft);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    text-align: center;
+  }
+
+  img {
+    display: block;
+    width: min(100%, 460px);
+    height: auto;
+    filter: drop-shadow(0 14px 18px rgb(16 32 26 / 22%));
+  }
+
+  .copy {
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+  }
+
+  .copy[hidden] {
+    display: none;
+  }
+
+  .copy .eyebrow {
+    font-size: clamp(18px, 3vw, 24px);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(34px, 6vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--fg);
+  }
+
+  p {
+    margin: 0;
+    max-width: 52ch;
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--muted);
+    white-space: pre-line;
+    text-wrap: balance;
+  }
+
+  .btn {
+    margin-top: 8px;
+  }
+</style>

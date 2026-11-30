@@ -1,0 +1,184 @@
+---
+import type { Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  label: string;
+}
+
+const { lang, label } = Astro.props;
+
+const T = {
+  fr: {
+    stages: [
+      { t: 'Contenu', s: 'Markdown, un fichier par langue et par étude de cas', items: ['Études de cas typées', 'Textes du site FR / EN'] },
+      { t: 'Build Astro', s: 'Tout est généré à l’avance', items: ['Schéma validé au build', 'Un seul layout SEO : canonical, hreflang, Open Graph, JSON-LD', 'Pages /fr/ et /en/, sitemap, robots.txt'], strong: true },
+      { t: 'HTML statique', s: 'Tout le contenu est dans le HTML', items: ['Pas de framework d’interface', 'JavaScript minimal : thème, apparition, affichage progressif, carrousel'] },
+      { t: 'Cloudflare Pages', s: 'Aucun serveur applicatif', items: ['En-têtes de sécurité', 'Cache long sur les fichiers générés', 'Polices auto-hébergées'] },
+    ],
+    switchT: 'Interrupteur d’indexation',
+    switchS: 'ALLOW_INDEXING : noindex et robots.txt fermés, ou site ouvert',
+    formT: 'Formulaire de contact',
+    formS: 'Envoyé depuis la page vers Formspree',
+  },
+  en: {
+    stages: [
+      { t: 'Content', s: 'Markdown, one file per language and per case study', items: ['Typed case studies', 'Site copy FR / EN'] },
+      { t: 'Astro build', s: 'Everything is generated ahead of time', items: ['Schema validated at build', 'A single SEO layout: canonical, hreflang, Open Graph, JSON-LD', 'Pages /fr/ and /en/, sitemap, robots.txt'], strong: true },
+      { t: 'Static HTML', s: 'All the content is in the HTML', items: ['No UI framework', 'Minimal JavaScript: theme, reveal, progressive display, carousel'] },
+      { t: 'Cloudflare Pages', s: 'No application server', items: ['Security headers', 'Long cache on generated files', 'Self-hosted fonts'] },
+    ],
+    switchT: 'Indexing switch',
+    switchS: 'ALLOW_INDEXING: noindex and closed robots.txt, or site open',
+    formT: 'Contact form',
+    formS: 'Sent from the page to Formspree',
+  },
+}[lang];
+---
+
+<figure class="diagram" role="img" aria-label={label}>
+  <div class="flow">
+    {
+      T.stages.map((x, i) => (
+        <>
+          {i > 0 && <span class="arrow" aria-hidden="true"></span>}
+          <div class={`stage${x.strong ? ' strong' : ''}`}>
+            <b>{x.t}</b>
+            <span class="sub">{x.s}</span>
+            <ul>{x.items.map((it) => <li>{it}</li>)}</ul>
+          </div>
+        </>
+      ))
+    }
+  </div>
+  <div class="side">
+    <div class="note"><b>{T.switchT}</b><span>{T.switchS}</span></div>
+    <div class="note"><b>{T.formT}</b><span>{T.formS}</span></div>
+  </div>
+</figure>
+
+<style>
+  .diagram {
+    margin: 0;
+    container-type: inline-size;
+    padding: clamp(16px, 3vw, 28px);
+    display: grid;
+    gap: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+  }
+
+  .flow {
+    display: grid;
+    grid-template-columns: 1fr auto 1.25fr auto 1fr auto 1fr;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .stage {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    padding: 14px 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: var(--bg);
+  }
+
+  .stage.strong {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .stage b {
+    font-family: var(--display);
+    font-size: 15px;
+    color: var(--fg);
+  }
+
+  .sub {
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  .stage ul {
+    margin: 4px 0 0;
+    padding-left: 16px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  .arrow {
+    align-self: center;
+    width: 22px;
+    height: 2px;
+    background: var(--accent);
+    position: relative;
+  }
+
+  .arrow::after {
+    content: '';
+    position: absolute;
+    right: -1px;
+    top: -4px;
+    border: 5px solid transparent;
+    border-left: 7px solid var(--accent);
+  }
+
+  .side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .note {
+    display: grid;
+    gap: 4px;
+    padding: 12px 14px;
+    border: 1px dashed var(--line-strong);
+    border-radius: 12px;
+  }
+
+  .note b {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--subtle);
+    font-weight: 500;
+  }
+
+  .note span {
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  @container (max-width: 900px) {
+    .flow {
+      grid-template-columns: 1fr;
+    }
+
+    .arrow {
+      width: 2px;
+      height: 18px;
+      justify-self: center;
+    }
+
+    .arrow::after {
+      right: auto;
+      top: auto;
+      bottom: -1px;
+      left: -4px;
+      border: 5px solid transparent;
+      border-top: 7px solid var(--accent);
+    }
+
+    .side {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

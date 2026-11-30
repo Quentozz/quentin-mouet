@@ -1,0 +1,191 @@
+---
+import type { Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  label: string;
+}
+
+const { lang, label } = Astro.props;
+
+const T = {
+  fr: {
+    steps: [
+      { t: 'Maquette ou POC', s: 'Claude Design : décrire le projet, valider l’idée ou la faisabilité' },
+      { t: 'Plan relu', s: 'Mode plan : je relis, je modifie, je valide' },
+      { t: 'Phases', s: 'Implémentation phase par phase, commits atomiques' },
+      { t: 'Tests', s: 'Les tests concernés à chaque phase' },
+      { t: 'Relecture', s: 'Passe de relecture dans un contexte neuf, avant chaque commit' },
+      { t: 'Bilan', s: 'Fait, reste à faire, conformité aux plans et à la documentation' },
+    ],
+    loop: 'Les erreurs rencontrées sont notées dans le CLAUDE.md du projet, pour la session suivante',
+    guardTitle: 'En permanence',
+    guards: ['CLAUDE.md global et par projet', 'Aucun push par l’IA, imposé par la configuration', 'Rien de confidentiel envoyé', 'Réponses vérifiées hors de l’IA sur ce que je ne maîtrise pas'],
+    toolsTitle: 'Outils',
+    tools: ['rtk', 'skills', 'graphify', 'sous-agents orchestrés'],
+  },
+  en: {
+    steps: [
+      { t: 'Mockup or POC', s: 'Claude Design: describe the project, validate the idea or feasibility' },
+      { t: 'Reviewed plan', s: 'Plan mode: I read it, change it, approve it' },
+      { t: 'Phases', s: 'Phase-by-phase implementation, atomic commits' },
+      { t: 'Tests', s: 'The relevant tests at every phase' },
+      { t: 'Review', s: 'Review pass in a fresh context, before each commit' },
+      { t: 'Debrief', s: 'Done, what remains, compliance with plans and documentation' },
+    ],
+    loop: 'Errors met along the way are noted in the project’s CLAUDE.md, for the next session',
+    guardTitle: 'At all times',
+    guards: ['Global and per-project CLAUDE.md', 'No push by the AI, enforced by configuration', 'Nothing confidential sent', 'Answers checked outside AI on what I don’t master'],
+    toolsTitle: 'Tooling',
+    tools: ['rtk', 'skills', 'graphify', 'orchestrated sub-agents'],
+  },
+}[lang];
+---
+
+<figure class="diagram" role="img" aria-label={label}>
+  <ol class="steps">
+    {
+      T.steps.map((x, i) => (
+        <li class="step">
+          <span class="num" aria-hidden="true">{i + 1}</span>
+          <b>{x.t}</b>
+          <span class="sub">{x.s}</span>
+        </li>
+      ))
+    }
+  </ol>
+  <p class="loop"><span aria-hidden="true">↻</span> {T.loop}</p>
+  <div class="bands">
+    <div class="band">
+      <span class="bt">{T.guardTitle}</span>
+      <ul>{T.guards.map((g) => <li>{g}</li>)}</ul>
+    </div>
+    <div class="band">
+      <span class="bt">{T.toolsTitle}</span>
+      <div class="chips">{T.tools.map((x) => <span class="tag">{x}</span>)}</div>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .diagram {
+    margin: 0;
+    container-type: inline-size;
+    padding: clamp(16px, 3vw, 28px);
+    display: grid;
+    gap: 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+  }
+
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .step {
+    position: relative;
+    display: grid;
+    gap: 6px;
+    padding: 16px 16px 16px 52px;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: var(--bg);
+  }
+
+  .num {
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    display: grid;
+    place-items: center;
+  }
+
+  .step b {
+    font-family: var(--display);
+    font-size: 15px;
+    color: var(--fg);
+  }
+
+  .sub {
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  .loop {
+    margin: 0;
+    padding: 10px 14px;
+    border: 1px dashed var(--accent);
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: var(--accent-soft-ink);
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+
+  .bands {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 14px;
+  }
+
+  .band {
+    display: grid;
+    gap: 8px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  .bt {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--subtle);
+  }
+
+  .band ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  @container (max-width: 900px) {
+    .steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .bands {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @container (max-width: 560px) {
+    .steps {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

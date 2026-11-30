@@ -1,0 +1,198 @@
+---
+import type { Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  label: string;
+}
+
+const { lang, label } = Astro.props;
+
+const T = {
+  fr: {
+    ticket: 'Ticket',
+    code: 'Code',
+    guard: 'Garde-fous',
+    steps: [
+      { status: 'À faire', title: 'Ticket cadré', sub: 'périmètre clair, petit', guard: 'Un ticket trop gros se redécoupe' },
+      { status: 'En cours', title: 'Branche feat/PROJ-123-…', sub: 'commits atomiques, rebase régulier', guard: 'Hooks : lint, format, build' },
+      { status: 'En review', title: 'Petite PR décrite', sub: 'relecture IA, puis un pair', guard: 'CI : tests, lint, build' },
+      { status: 'En recette', title: 'Merge sans squash', sub: 'sur develop, branche supprimée', guard: 'Branche protégée, 1 approbation' },
+      { status: 'En recette', title: 'Release sur master', sub: 'tag de version, changelog', guard: 'develop et master toujours fonctionnelles' },
+      { status: 'Résolu', title: 'Validé en production', sub: 'testé côté prod', guard: 'Seul moment où le ticket se ferme' },
+    ],
+    blocked: 'Bloqué ou invalide',
+    blockedSub: 'à tout moment, avec la cause et l’état d’avancement de la recherche',
+  },
+  en: {
+    ticket: 'Ticket',
+    code: 'Code',
+    guard: 'Safeguards',
+    steps: [
+      { status: 'To do', title: 'Scoped ticket', sub: 'clear, small scope', guard: 'A ticket that is too big gets split' },
+      { status: 'In progress', title: 'Branch feat/PROJ-123-…', sub: 'atomic commits, regular rebase', guard: 'Hooks: lint, format, build' },
+      { status: 'In review', title: 'Small, described PR', sub: 'AI review, then a peer', guard: 'CI: tests, lint, build' },
+      { status: 'In staging', title: 'Merge without squash', sub: 'into develop, branch deleted', guard: 'Protected branch, 1 approval' },
+      { status: 'In staging', title: 'Release on master', sub: 'version tag, changelog', guard: 'develop and master always working' },
+      { status: 'Resolved', title: 'Validated in production', sub: 'tested on prod', guard: 'The only time a ticket closes' },
+    ],
+    blocked: 'Blocked or invalid',
+    blockedSub: 'at any time, with the cause and where the research stands',
+  },
+}[lang];
+---
+
+<figure class="diagram" role="img" aria-label={label}>
+  <div class="grid">
+    {
+      T.steps.map((s, i) => (
+        <div class="col">
+          <span class={`status ${i === T.steps.length - 1 ? 'done' : ''}`}>{s.status}</span>
+          <div class="step strong"><b>{s.title}</b><span>{s.sub}</span></div>
+          <div class="step guard"><span>{s.guard}</span></div>
+          {i < T.steps.length - 1 && <span class="arrow" aria-hidden="true"></span>}
+        </div>
+      ))
+    }
+  </div>
+  <div class="blocked"><b>{T.blocked}</b><span>{T.blockedSub}</span></div>
+</figure>
+
+<style>
+  .diagram {
+    margin: 0;
+    container-type: inline-size;
+    padding: clamp(16px, 3vw, 28px);
+    display: grid;
+    gap: 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 18px;
+  }
+
+  .col {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .status {
+    justify-self: start;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    color: var(--subtle);
+  }
+
+  .status.done {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+  }
+
+  .step {
+    display: grid;
+    gap: 4px;
+    padding: 10px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: var(--muted);
+    background: var(--bg);
+    min-width: 0;
+  }
+
+  .step b {
+    font-family: var(--display);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--fg);
+    overflow-wrap: anywhere;
+  }
+
+  .step.strong {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-soft-ink);
+  }
+
+  .step.strong b {
+    color: var(--accent-soft-ink);
+  }
+
+  .step.guard {
+    border-style: dashed;
+    font-size: 12px;
+  }
+
+  .blocked {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    align-items: baseline;
+    padding: 10px 14px;
+    border: 1px dashed var(--line-strong);
+    border-radius: 12px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .blocked b {
+    font-family: var(--display);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--fg);
+  }
+
+  .arrow {
+    position: absolute;
+    top: 40px;
+    right: -14px;
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid var(--subtle);
+    border-right: 2px solid var(--subtle);
+    transform: rotate(45deg);
+  }
+
+  @container (max-width: 760px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+
+    .col {
+      grid-template-columns: auto 1fr;
+      align-items: start;
+      column-gap: 10px;
+    }
+
+    .col .guard {
+      grid-column: 2;
+    }
+
+    .col .strong {
+      grid-column: 2;
+    }
+
+    .status {
+      grid-row: 1 / span 2;
+    }
+
+    .arrow {
+      display: none;
+    }
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 import { SITE, type Lang } from '../data/site';
+import { inline } from '../data/inline';
 
 interface Props {
   lang: Lang;
@@ -7,23 +8,29 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = SITE[lang].method;
+// The word wrapped in *stars* is underlined.
+const closing = t.quote[1].split(/\*(.+?)\*/);
 ---
 
 <section id="methode" class="method">
   <div class="container">
     <div class="eyebrow">{t.eyebrow}</div>
     <h2 class="h2">{t.title}</h2>
+    <p class="statement opening">{t.quote[0]}</p>
     <ol class="steps">
       {
         t.steps.map((s, i) => (
           <li data-reveal>
             <div class="n">{String(i + 1).padStart(2, '0')}</div>
             <h3>{s.title}</h3>
-            <p>{s.body}</p>
+            <p set:html={inline(s.body)} />
           </li>
         ))
       }
     </ol>
+    <p data-reveal class="statement closing">
+      {closing.map((part, i) => (i % 2 ? <u>{part}</u> : part))}
+    </p>
   </div>
 </section>
 
@@ -41,16 +48,16 @@ const t = SITE[lang].method;
   }
 
   .h2 {
-    margin-bottom: 48px;
+    margin-bottom: 0;
     max-width: 20ch;
   }
+
 
   .steps {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
     gap: 16px;
   }
 
@@ -58,6 +65,10 @@ const t = SITE[lang].method;
     border: 1px solid #2a3d31;
     border-radius: var(--radius);
     padding: 24px;
+    display: grid;
+    grid-template-columns: 56px minmax(180px, 280px) 1fr;
+    column-gap: 24px;
+    align-items: center;
   }
 
   .n {
@@ -65,13 +76,12 @@ const t = SITE[lang].method;
     font-weight: 500;
     font-size: 12px;
     color: #9fd4ad;
-    margin-bottom: 14px;
   }
 
   h3 {
     font-family: var(--display);
     font-size: 22px;
-    margin: 0 0 8px;
+    margin: 0;
   }
 
   p {
@@ -79,5 +89,50 @@ const t = SITE[lang].method;
     color: #c3d1c6;
     line-height: 1.6;
     font-size: 15px;
+  }
+
+  .statement {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(22px, 2.6vw, 32px);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    max-width: 900px;
+    margin-inline: auto;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .opening {
+    color: #fff;
+    margin-top: 40px;
+    margin-bottom: 48px;
+  }
+
+  .closing {
+    color: #c3d1c6;
+    margin-top: 56px;
+  }
+
+  .steps :global(strong) {
+    color: #fff;
+  }
+
+  .closing u {
+    color: #fff;
+    text-decoration-color: #9fd4ad;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  @media (max-width: 720px) {
+    li {
+      grid-template-columns: 1fr;
+      row-gap: 8px;
+    }
+
+    h3 {
+      margin-top: 2px;
+    }
   }
 </style>
