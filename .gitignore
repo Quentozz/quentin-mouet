@@ -22,3 +22,12 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# generated CV build output
+cv/out/
+
+# wrangler local state
+.wrangler/
+
+# private working notes
+TODO.md

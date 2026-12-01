@@ -23,7 +23,6 @@ const C = {
     role: 'Ingénieur produit full-stack',
     aim: 'Ingénieur logiciel · Développeur full-stack, voire tech lead',
     aim3: 'Ingénieur logiciel · Tech lead',
-    phone: '',
     h: { profile: 'Profil', exp: 'Expériences', skills: 'Compétences', edu: 'Formation', lang: 'Langues', info: 'Informations', ref: 'Références' },
     profile: `${YEARS} ans sur des SaaS à forte complexité métier (ERP, IA, LegalTech). Je cadre, je décide, je livre et je mesure l’effet, seul ou en équipe, du besoin à la production.`,
     skills: [
@@ -93,7 +92,6 @@ const C = {
     role: 'Full-stack product engineer',
     aim: 'Software engineer · Full-stack developer, even tech lead',
     aim3: 'Software engineer · Tech lead',
-    phone: '',
     h: { profile: 'Profile', exp: 'Experience', skills: 'Skills', edu: 'Education', lang: 'Languages', info: 'Details', ref: 'References' },
     profile: `${YEARS} years on SaaS products with deep domain complexity (ERP, AI, LegalTech). I frame, decide, ship and measure the effect, on my own or in a team, from need to production.`,
     skills: [
@@ -272,7 +270,7 @@ function page(c, v) {
 <header>
   <img src="../../public/portrait.webp" alt="">
   <div class="id"><h1>Quentin Mouet</h1><div class="role">${c.role}</div><div class="aim">${fmt(v3 ? c.aim3 : c.aim, l)}</div></div>
-  <div class="contact mono"><div>› quentin.mouet@gmail.com</div><div>› ${c.phone}</div><div>› linkedin.com/in/quentin-mouet</div><div>› github.com/Quentozz</div><div>› quentin-mouet.dev</div></div>
+  <div class="contact mono"><div>› quentin.mouet@gmail.com</div><div>› linkedin.com/in/quentin-mouet</div><div>› github.com/Quentozz</div><div>› quentin-mouet.dev</div></div>
 </header>
 <div class="cols">
 <aside>
@@ -316,7 +314,7 @@ function pages2(c) {
   const hdr = `<header>
   <img src="../../public/portrait.webp" alt="">
   <div class="id"><h1>Quentin Mouet</h1><div class="role">${c.role}</div><div class="aim">${fmt(c.aim3, l)}</div></div>
-  <div class="contact mono"><div>› quentin.mouet@gmail.com</div><div>› ${c.phone}</div><div>› linkedin.com/in/quentin-mouet</div><div>› github.com/Quentozz</div><div>› quentin-mouet.dev</div></div>
+  <div class="contact mono"><div>› quentin.mouet@gmail.com</div><div>› linkedin.com/in/quentin-mouet</div><div>› github.com/Quentozz</div><div>› quentin-mouet.dev</div></div>
 </header>`;
   const p1 = `<section class="page">${hdr}<div class="cols"><aside>${side1}</aside><main><h2>${c.h.exp}</h2>${['Alf', 'ZTO', 'MB Development'].map((n) => lj(J(n))).join('')}</main></div></section>`;
   const p2 = `<section class="page"><div class="hdr2"><div><b>Quentin Mouet</b><span>${c.role}</span></div><i>quentin-mouet.dev</i></div><div class="cols"><aside style="padding-top:6mm">${side2}</aside><main><h2>${c.h.exp}</h2>${['Clopinette', 'IN Concept', 'CREFOR Haute-Normandie'].map((n) => lj(J(n))).join('')}
