@@ -12,8 +12,8 @@ const font = (pkg, file) => pathToFileURL(path.join(root, 'node_modules/@fontsou
 const portrait = pathToFileURL(path.join(root, 'public/portrait.webp')).href;
 
 const COPY = {
-  fr: { role: 'Ingénieur produit full-stack', tagline: 'Je cadre, je décide, je livre et je mesure l’effet.', tags: 'React · TypeScript · Node.js', where: 'Chambéry · remote ou hybride' },
-  en: { role: 'Full-stack product engineer', tagline: 'I frame, decide, ship and measure the impact.', tags: 'React · TypeScript · Node.js', where: 'Chambéry · remote or hybrid' },
+  fr: { role: 'Ingénieur produit full-stack', tagline: 'Du besoin à la mise en production, jusqu’à l’effet réel.', tags: 'React · TypeScript · Node.js', where: 'Chambéry · remote ou hybride' },
+  en: { role: 'Full-stack product engineer', tagline: 'From need to production, through to real effect.', tags: 'React · TypeScript · Node.js', where: 'Chambéry · remote or hybrid' },
 };
 
 const html = (c) => `<!doctype html><html><head><meta charset="utf-8"><style>

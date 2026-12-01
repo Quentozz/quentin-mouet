@@ -1,7 +1,7 @@
 // Contenu détaillé de la version 2 pages (V3 étendue). Source : src/data/site.ts et études de cas.
 export const LONG = {
   fr: {
-    profileLong: '10 ans sur des SaaS à forte complexité métier (ERP, IA, LegalTech). Je participe à la conception fonctionnelle et je réponds de l’effet du produit en production, pas seulement du ticket. Je cadre, je décide, je livre et je mesure l’effet, seul ou en équipe.',
+    profileLong: '10 ans sur des SaaS à forte complexité métier (ERP, IA, LegalTech). Je participe à la conception fonctionnelle et je réponds de l’effet du produit en production, pas seulement du ticket. Du besoin à la mise en production, j’accompagne chaque sujet jusqu’à son effet réel, seul ou en équipe.',
     extraSkills: { Mobile: ['Flutter', 'React Native', 'Google Play Console', 'Apple Developer'], Méthode: ['Autonomie', 'Esprit d’équipe', 'Pair programming', 'Revue de code', 'Documentation'] },
     target: ['Ingénieur produit', 'Ingénieur logiciel', 'Développeur full-stack', 'Tech lead'],
     targetNote: 'Un poste où je participe aux décisions et à la réflexion sur le besoin produit, du début à la fin, tout en continuant à développer.',
@@ -87,7 +87,7 @@ export const LONG = {
     h: { target: 'Poste visé', method: 'Façon de travailler', proj: 'Projets personnels', edu: 'Formation', skills: 'Compétences' },
   },
   en: {
-    profileLong: '10 years on SaaS products with deep domain complexity (ERP, AI, LegalTech). I take part in functional design and own the product’s effect in production, not just the ticket. I frame, decide, ship and measure the effect, on my own or in a team.',
+    profileLong: '10 years on SaaS products with deep domain complexity (ERP, AI, LegalTech). I take part in functional design and own the product’s effect in production, not just the ticket. From need to production, I see each topic through to its real effect, on my own or in a team.',
     extraSkills: { Mobile: ['Flutter', 'React Native', 'Google Play Console', 'Apple Developer'], Method: ['Autonomy', 'Team spirit', 'Pair programming', 'Code review', 'Documentation'] },
     target: ['Product engineer', 'Software engineer', 'Full-stack developer', 'Tech lead'],
     targetNote: 'A role where I take part in decisions and in thinking about the product need, from start to finish, while still writing code.',

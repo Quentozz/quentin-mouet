@@ -24,7 +24,7 @@ const C = {
     aim: 'Ingénieur logiciel · Développeur full-stack, voire tech lead',
     aim3: 'Ingénieur logiciel · Tech lead',
     h: { profile: 'Profil', exp: 'Expériences', skills: 'Compétences', edu: 'Formation', lang: 'Langues', info: 'Informations', ref: 'Références' },
-    profile: `${YEARS} ans sur des SaaS à forte complexité métier (ERP, IA, LegalTech). Je cadre, je décide, je livre et je mesure l’effet, seul ou en équipe, du besoin à la production.`,
+    profile: `${YEARS} ans sur des SaaS à forte complexité métier (ERP, IA, LegalTech). Du besoin à la mise en production, j’accompagne chaque sujet jusqu’à son effet réel, seul ou en équipe.`,
     skills: [
       ['Front-end', ['React', 'TypeScript', 'Design systems', 'Web Components']],
       ['Back-end', ['Node.js', 'REST', 'GraphQL', 'Express', 'Python']],
@@ -93,7 +93,7 @@ const C = {
     aim: 'Software engineer · Full-stack developer, even tech lead',
     aim3: 'Software engineer · Tech lead',
     h: { profile: 'Profile', exp: 'Experience', skills: 'Skills', edu: 'Education', lang: 'Languages', info: 'Details', ref: 'References' },
-    profile: `${YEARS} years on SaaS products with deep domain complexity (ERP, AI, LegalTech). I frame, decide, ship and measure the effect, on my own or in a team, from need to production.`,
+    profile: `${YEARS} years on SaaS products with deep domain complexity (ERP, AI, LegalTech). From need to production, I see each topic through to its real effect, on my own or in a team.`,
     skills: [
       ['Front-end', ['React', 'TypeScript', 'Design systems', 'Web Components']],
       ['Back-end', ['Node.js', 'REST', 'GraphQL', 'Express', 'Python']],
