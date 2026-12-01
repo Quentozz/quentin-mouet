@@ -35,4 +35,4 @@ Static, bilingual (FR/EN) portfolio of a full-stack product engineer, built with
 
 ## Design reference
 
-The chosen direction is "B · Produit / SaaS" (green accent (#2d7044), cards, dark method section), designed on a private Claude Design canvas: https://claude.ai/artifact/XFssmu1xSsRorhLzr6VsQX (A and C are unused alternatives).
+The site's design (product / SaaS style: green accent #2d7044, cards, dark method section, light and dark themes, desktop, mobile and case-study pages) was mocked up on a Claude Design canvas before development: https://claude.ai/artifact/68k9ChN2tvc9E4LQGokLtF
