@@ -2,6 +2,8 @@
 
 Portfolio bilingue (FR/EN) d'ingénieur produit full-stack : études de cas, parcours, méthode, FAQ, contact. Site statique Astro, hébergé sur Cloudflare Pages.
 
+Site en ligne : [quentin-mouet.dev](https://quentin-mouet.dev)
+
 ## Démarrage
 
 Node >= 22.12 requis.
