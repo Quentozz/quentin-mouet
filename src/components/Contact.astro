@@ -28,7 +28,7 @@ const s = strings[lang];
       </div>
     </div>
 
-    <form class="contact-form" action={`https://formspree.io/f/${formId}`} method="POST">
+    <form class="contact-form" action={`https://formspree.io/f/${formId}`} method="POST" data-sending={s.sending} data-sent={s.sent} data-error={s.error}>
       <label>
         <span>{t.contact.name}</span>
         <input name="name" autocomplete="name" required />
@@ -183,12 +183,13 @@ const s = strings[lang];
   }
 </style>
 
-<script define:vars={{ sending: s.sending, sent: s.sent, error: s.error }}>
-  document.querySelectorAll('.contact-form').forEach((form) => {
+<script>
+  document.querySelectorAll<HTMLFormElement>('.contact-form').forEach((form) => {
+    const { sending = '', sent = '', error = '' } = form.dataset;
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const button = form.querySelector('button');
-      const status = form.querySelector('.status');
+      const button = form.querySelector('button') as HTMLButtonElement;
+      const status = form.querySelector('.status') as HTMLElement;
       button.disabled = true;
       status.hidden = false;
       status.removeAttribute('data-state');
