@@ -10,6 +10,9 @@ role: Conception, design et développement
 team: Projet personnel, seul, assisté par l'IA
 duration: "~15 à 20 h, réparties sur environ deux semaines, à temps partiel"
 stack: [Astro, TypeScript, Markdown, Cloudflare Pages, Claude Design]
+link:
+  url: https://github.com/Quentozz/quentin-mouet
+  label: Code source sur GitHub
 problemLabel: need
 problem: Un portfolio doit être **trouvé par les recruteurs**, se charger vite et se lire en quelques secondes, en français comme en anglais. Il doit aussi présenter mes compétences et ma philosophie de travail, sans devenir un **chantier de maintenance** à chaque nouvelle étude de cas.
 decision: Un site statique Astro, du HTML complet pour chaque page, une couche SEO centralisée et du JavaScript réduit au strict nécessaire.
