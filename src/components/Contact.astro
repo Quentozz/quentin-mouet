@@ -41,6 +41,7 @@ const s = strings[lang];
         <span>{t.contact.message}</span>
         <textarea name="message" rows="4" required></textarea>
       </label>
+      <input class="gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <button type="submit">{t.contact.send} →</button>
       <p class="status" role="status" aria-live="polite" hidden></p>
     </form>
@@ -111,6 +112,10 @@ const s = strings[lang];
     display: flex;
     flex-direction: column;
     gap: 16px;
+  }
+
+  .gotcha {
+    display: none;
   }
 
   label {
