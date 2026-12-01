@@ -101,7 +101,7 @@ export const SITE: Record<Lang, SiteContent> = {
       status: 'Disponible dès maintenant',
       line1: 'Ingénieur produit.',
       line2: 'Du besoin à la production.',
-      statement: `Profil **full-stack** (React, TypeScript, Node.js), ${YEARS} ans sur des **SaaS** à forte complexité métier (ERP, IA, LegalTech). Je cadre, je décide, je livre et je mesure l’effet, seul ou en équipe.`,
+      statement: `Profil **full-stack** (React, TypeScript, Node.js), ${YEARS} ans sur des **SaaS** à forte complexité métier (ERP, IA, LegalTech). Du besoin à la mise en production, j’accompagne chaque sujet jusqu’à son effet réel, seul ou en équipe.`,
       cta: 'Prenons contact →',
       ctaCv: 'Télécharger le CV ↓',
       card: { name: 'Quentin Mouet', role: 'Ingénieur produit full-stack', age: `${AGE} ans`, exp: 'Expérience', expValue: `${YEARS} ans`, loc: 'Basé à', locValue: 'Chambéry', locSub: 'Remote ou hybride' },
@@ -197,13 +197,13 @@ export const SITE: Record<Lang, SiteContent> = {
         {
           group: 'Compétences',
           q: 'Quelle place pour l’IA dans le travail ?',
-          a: 'Je pratique l’IA au quotidien, sans me limiter à un outil : en entreprise, j’ai testé et comparé Claude Code, GitHub Copilot et Codex, puis documenté des recommandations d’usage. J’ai aussi expérimenté Ollama en instance locale pour faire tourner mes propres agents.\n\nJe **ne lui fais jamais confiance à 100 %** et je confronte ses propositions dès qu’elles sortent de mes connaissances. L’IA ne pousse jamais rien : un CLAUDE.md global, complété par un fichier par projet, fixe mes règles. Le détail de ma méthode est dans l’étude de cas.',
+          a: 'Je pratique l’IA au quotidien, sans me limiter à un outil : en entreprise, j’ai testé et comparé Claude Code, GitHub Copilot et Codex, puis documenté des recommandations d’usage. J’ai aussi expérimenté Ollama en instance locale pour faire tourner mes propres agents.\n\nJe ne lui fais **jamais confiance à 100 %** et je confronte ses propositions dès qu’elles sortent de mes connaissances. L’IA ne pousse jamais rien : un CLAUDE.md global, complété par un fichier par projet, fixe mes règles. Le détail de ma méthode est dans l’étude de cas.',
           link: { href: '/fr/projets/ia-workflow/', label: 'Lire l’étude de cas →' },
         },
         {
           group: 'Façon de travailler',
           q: 'Comment travaillez-vous, seul et en équipe ?',
-          a: 'J’aime travailler, et ça se voit : je suis consciencieux, curieux et motivé. Je sais cadrer et mener un sujet de bout en bout seul, mais je travaille aussi en équipe : pair programming, revues de code, documentation et standards communs (Biome, CI), pour que l’équipe avance sans dépendre d’une seule personne.\n\nJe travaille depuis très jeune, dans différents secteurs et à travers divers jobs étudiants, ce qui m’a transmis une vraie culture du travail.',
+          a: 'Consciencieux, curieux et motivé, je m’implique vraiment dans les projets que je porte. Je sais cadrer et mener un sujet de bout en bout seul, mais je travaille aussi en équipe : pair programming, revues de code, documentation et standards communs (Biome, CI), pour que l’équipe avance sans dépendre d’une seule personne.\n\nJe travaille depuis très jeune, dans différents secteurs et à travers divers jobs étudiants, ce qui m’a transmis une vraie culture du travail.',
         },
         {
           group: 'Façon de travailler',
@@ -407,7 +407,7 @@ export const SITE: Record<Lang, SiteContent> = {
       status: 'Available now',
       line1: 'Product engineer.',
       line2: 'From need to production.',
-      statement: `**Full-stack** profile (React, TypeScript, Node.js), ${YEARS} years on **SaaS** products with deep domain complexity (ERP, AI, LegalTech). I frame, decide, ship and measure the effect, on my own or in a team.`,
+      statement: `**Full-stack** profile (React, TypeScript, Node.js), ${YEARS} years on **SaaS** products with deep domain complexity (ERP, AI, LegalTech). From need to production, I see each topic through to its real effect, on my own or in a team.`,
       cta: 'Get in touch →',
       ctaCv: 'Download the CV ↓',
       card: { name: 'Quentin Mouet', role: 'Full-stack product engineer', age: `${AGE} years old`, exp: 'Experience', expValue: `${YEARS} years`, loc: 'Based in', locValue: 'Chambéry', locSub: 'Remote or hybrid' },
@@ -509,7 +509,7 @@ export const SITE: Record<Lang, SiteContent> = {
         {
           group: 'Way of working',
           q: 'How do you work, on your own and in a team?',
-          a: 'I like to work, and it shows: I am conscientious, curious and motivated. I can frame and drive a topic end to end on my own, but I also work in a team: pair programming, code reviews, documentation and shared standards (Biome, CI), so the team moves forward without depending on one person.\n\nI have worked since a very young age, in different sectors and through various student jobs, which gave me a real work ethic.',
+          a: 'Conscientious, curious and motivated, I get truly involved in the projects I lead. I can frame and drive a topic end to end on my own, but I also work in a team: pair programming, code reviews, documentation and shared standards (Biome, CI), so the team moves forward without depending on one person.\n\nI have worked since a very young age, in different sectors and through various student jobs, which gave me a real work ethic.',
         },
         {
           group: 'Way of working',
