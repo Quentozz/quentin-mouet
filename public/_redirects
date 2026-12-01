@@ -1,0 +1,2 @@
+# Cloudflare Pages: / -> default language, as a real 301 (replaces the HTML redirect page Astro generates)
+/ /fr/ 301

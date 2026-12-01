@@ -18,9 +18,6 @@ export default defineConfig({
       prefixDefaultLocale: true,
     },
   },
-  redirects: {
-    '/': '/fr/',
-  },
   security: {
     csp: {
       directives: [
