@@ -224,6 +224,11 @@ const links = [
   @media (max-width: 760px) {
     .nav-shell {
       padding: 0 12px;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-shell.is-hidden {
+      transform: translateY(calc(-100% - 12px));
     }
 
     .links {
@@ -232,6 +237,12 @@ const links = [
 
     .menu {
       display: block;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-shell {
+      transition: none;
     }
   }
 </style>
@@ -263,4 +274,37 @@ const links = [
   });
 
   sync();
+
+  const shell = document.querySelector('.nav-shell');
+  const menu = document.querySelector('details.menu');
+  const mobile = window.matchMedia('(max-width: 760px)');
+  let lastY = window.scrollY;
+  let ticking = false;
+
+  function update() {
+    ticking = false;
+    const y = window.scrollY;
+    const delta = y - lastY;
+    if (!shell) return;
+    if (!mobile.matches || y < 80 || menu?.hasAttribute('open')) {
+      shell.classList.remove('is-hidden');
+    } else if (delta > 4) {
+      shell.classList.add('is-hidden');
+    } else if (delta < -4) {
+      shell.classList.remove('is-hidden');
+    }
+    if (Math.abs(delta) > 4) lastY = y;
+  }
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    },
+    { passive: true },
+  );
+  mobile.addEventListener('change', update);
+  menu?.addEventListener('toggle', update);
 </script>
