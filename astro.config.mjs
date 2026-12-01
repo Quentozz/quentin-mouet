@@ -18,8 +18,18 @@ export default defineConfig({
       prefixDefaultLocale: true,
     },
   },
-  redirects: {
-    '/': '/fr/',
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "connect-src 'self' https://formspree.io",
+        "form-action 'self' https://formspree.io",
+        "img-src 'self' data:",
+        "font-src 'self' data:",
+        "base-uri 'self'",
+        "object-src 'none'",
+      ],
+    },
   },
   vite: {
     server: {
