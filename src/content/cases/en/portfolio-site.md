@@ -10,9 +10,6 @@ role: Design and development
 team: Personal project, solo, with AI assistance
 duration: "~15 to 20 h, spread over about two weeks, part-time"
 stack: [Astro, TypeScript, Markdown, Cloudflare Pages, Claude Design]
-link:
-  url: https://github.com/Quentozz/quentin-mouet
-  label: Source code on GitHub
 problemLabel: need
 problem: A portfolio has to be **found by recruiters**, load fast and read in a few seconds, in French and in English. It must also present my skills and my work philosophy, without becoming a **maintenance chore** every time a case study is added.
 decision: A static Astro site, full HTML for every page, a centralised SEO layer and JavaScript kept to the strict minimum.
