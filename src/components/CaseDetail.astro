@@ -38,6 +38,7 @@ const articleLd = {
   headline: d.title,
   description: plain(d.summary),
   inLanguage: lang,
+  image: new URL(`/og-${lang}.png`, Astro.site).toString(),
   author: { '@id': new URL('/#person', Astro.site).toString() },
   mainEntityOfPage: new URL(path, Astro.site).toString(),
 };
