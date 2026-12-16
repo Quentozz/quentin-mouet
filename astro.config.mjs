@@ -8,6 +8,8 @@ export default defineConfig({
   site: process.env.SITE_URL || 'https://quentin-mouet.dev',
   integrations: [
     sitemap({
+      // The GeoMaster app pages live on their own subdomain (functions/_middleware.ts), not on this site.
+      filter: (page) => !new URL(page).pathname.startsWith('/geomaster/'),
       i18n: { defaultLocale: 'fr', locales: { fr: 'fr-FR', en: 'en-US' } },
     }),
   ],

@@ -1,0 +1,63 @@
+---
+// GeoMaster app site, served at https://geomaster.quentin-mouet.dev/ by functions/_middleware.ts.
+// Placeholder until the real pages (presentation, privacy, account deletion, terms, support,
+// legal notice, credits) are written. Always noindex for now.
+import '../../styles/global.css';
+
+const APP_SITE = 'https://geomaster.quentin-mouet.dev/';
+const SUPPORT = 'geomaster@quentin-mouet.dev';
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f7f3" />
+    <title>GeoMaster</title>
+    <meta name="description" content="GeoMaster, le jeu de géographie : drapeaux, capitales, carte du monde. Bientôt disponible." />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href={APP_SITE} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <main class="soon">
+      <div class="container">
+        <span class="eyebrow">Bientôt disponible · Coming soon</span>
+        <h1>GeoMaster</h1>
+        <p>Le jeu de géographie : drapeaux, capitales, silhouettes et carte du monde, en 5 langues.</p>
+        <p lang="en">The geography game: flags, capitals, shapes and the world map, in 5 languages.</p>
+        <p class="contact">Contact : <a href={`mailto:${SUPPORT}`}>{SUPPORT}</a></p>
+      </div>
+    </main>
+  </body>
+</html>
+
+<style>
+  .soon {
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    text-align: center;
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    margin: 12px 0 16px;
+  }
+
+  p {
+    color: var(--muted);
+    max-width: 52ch;
+    margin: 0 auto 8px;
+  }
+
+  .contact {
+    margin-top: 24px;
+  }
+
+  a {
+    color: var(--accent);
+  }
+</style>
