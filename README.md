@@ -14,7 +14,6 @@ Node >= 22.12 requis.
 | `npm run dev` | Serveur de dev sur `localhost:4321` |
 | `npm run build` | Build statique dans `dist/` (génère aussi le sitemap) |
 | `npm run preview` | Sert le build en local |
-| `npm run deploy` | Build + envoi de `dist/` sur Cloudflare Pages (`wrangler login` une fois) |
 | `npm run og` | Régénère les images Open Graph (`public/og-{fr,en}.png`) |
 | `npm run screenshots` | Captures des projets perso pour les études de cas |
 
@@ -28,7 +27,7 @@ Fichier `.env` local, non commité :
 
 ## Déploiement
 
-`npm run deploy` publie sur le projet Pages `quentin-mouet`. La branche Git courante décide de l'environnement : `master` = production, toute autre branche (ex. `develop`) = aperçu.
+Cloudflare Pages est relié au dépôt GitHub (projet `quentin-mouet`) et construit chaque push : `master` = production, toute autre branche (ex. `develop`) = aperçu sur `<branche>.quentin-mouet-site.pages.dev`. On valide sur l'aperçu de `develop` avant de fusionner dans `master`. Les variables de build (`PUBLIC_FORMSPREE_FORM_ID`, `ALLOW_INDEXING` en production) sont réglées sur le projet Cloudflare.
 
 ## Structure
 
