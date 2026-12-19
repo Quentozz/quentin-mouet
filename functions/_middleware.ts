@@ -10,6 +10,7 @@
 const APP_HOST = 'geomaster.quentin-mouet.dev';
 const PREVIEW_HOST = /^[^.]+\.quentin-mouet-site\.pages\.dev$|^localhost$/;
 const PREFIX = '/geomaster';
+const STALE = /^\/(fr|en|geomaster)(\/|$)/;
 
 // Root files shared by both hosts, served as is on the subdomain.
 const SHARED = /^\/(_astro\/|favicon|apple-touch-icon\.png$|theme-init\.js$|app-ads\.txt$|robots\.txt$)/;
@@ -31,6 +32,11 @@ export const onRequest = async ({ request, env, next }: Context): Promise<Respon
   }
 
   if (SHARED.test(url.pathname)) return next();
+
+  // Before the app site existed, the subdomain served the portfolio, whose `/` permanently redirected to
+  // /fr/: browsers that cached it land on /fr/ or /en/. Send those (and /geomaster/…) back to the app home.
+  // 302, not 301, so this fallback is never cached itself.
+  if (STALE.test(url.pathname)) return Response.redirect(`https://${APP_HOST}/`, 302);
 
   const assetURL = new URL(url);
   assetURL.pathname = PREFIX + url.pathname;
